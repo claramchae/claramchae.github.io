@@ -20,6 +20,10 @@ website:
             text: The Office Lines
           - href: roomdraw.qmd
             text: Pomona College Room Draw
+      - text: Data Ethics
+        menu: 
+          - href: ethics.qmd
+            text: Data and Social Media Platforms 
 
 format:
   html:

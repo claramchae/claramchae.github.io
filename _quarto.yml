@@ -23,7 +23,7 @@ website:
       - text: Data Ethics
         menu: 
           - href: ethics.qmd
-            text: Data and Social Media Platforms 
+            text: Social Media Platforms 
 
 format:
   html:

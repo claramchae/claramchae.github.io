@@ -1,0 +1,197 @@
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code to connect to the Stanford Open Policing Project SQL database"
+
+library(RMariaDB)
+
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD")
+)
+```
+
+## Question 1: How does the number of monthly traffic stops in Houston, TX vary overtime, specifically during the COVID-19 pandemic?
+### What I plan to do:
+I am specifically choosing Houston, TX because it is one of two locations with traffic stop data available through most of 2020 (the other being Oklahoma City). From the Houston data, I will modify the date column to contain only the month and year. I will then count the number of traffic stops per month-year. 
+
+### What I did:
+
+```{sql}
+--| connection: con_traffic
+--| output.var: "houston"
+--| echo: true
+
+SELECT MONTH(date) AS month,
+    YEAR(date) AS year,
+    COUNT(*) AS number_of_stops
+FROM tx_houston_2023_01_26
+GROUP BY YEAR(date), MONTH(date)
+ORDER BY YEAR(date), MONTH(date);    
+```
+
+With the SELECT keyword, I created separate month and year variables from the orginal date variable. I also selected the count of stops with the number_of_stops variable. With FROM, I reference the name of the Houston, TX table within the Open Policing Project data. I GROUP BY month and year so that my earlier COUNT (*) will do so for each month-year. I then ORDER BY year and month for the table output. 
+
+### Table 1:
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code to print Table 1"
+
+library(knitr)
+knitr::kable(houston, format = "markdown")
+```
+
+It seems like the number of traffic stops per month generally decreased over the period for which data is available. The largest number of stops was in April 2014, with 40,298, while the lowest number (excluding November 2020's 1,674 stops, as we can assume data collection was cut off at some point during the month) was April 2020 with 6,346 stops. It makes sense that traffic stops were significantly lower from March to June 2020, as this was the peak of COVID-19 related shutdowns. With fewer people commuting to work or simply occupying public spaces, there were likely fewer cars on the road, which would logically yield fewer traffic stops. It might have also been the case that fewer police were patrolling roads, either due to needing to allocate resources elsewhere, a shortage of personel, or other reasons. I am curious whether there is a specific mechanism or reason that explains the steady decrease in the number of traffic stops over this nearly 7-year-long period. 
+
+### Plot 1:
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code to create Plot 1"
+
+library(tidyverse)
+
+houston |>
+    ggplot(aes(x = month, label = TRUE,
+        y = number_of_stops, 
+        color = factor(year))) +
+    geom_point() +
+    geom_line(aes(group = factor(year))) +
+    labs(x = "Month",
+        y = "Number of stops",
+        color = "Year",
+        title = "Monthly Traffic Stops in Houston, TX (2014-2020)"
+    )
+```
+
+Visualizing the Houston traffic stop data makes it much easier to compare monthly traffic stops across years and within each year. 2014 and 2020 are obvious outliers, with 2014 having a significant peak in stops during the spring, while 2020 has a significant drop in stops during the same time. 2015 to 2019 seem to follow more consistent trends. Traffic stops during these five years seem to generally decrease as each year progresses. The average number of stops per month in a given year also seems to follow this trend. 
+
+## Question 2: How frequently were searches conducted in Massachusetts traffic stops each year depending on race?
+### What I plan to do:
+I will take the average of the search_conducted variable (0 for no, 1 for yes, no NAs in the data) for each race each year to create a search_rate variable. I will group by race and year to find search rates for each race and year. I will filter out unknown subject_race observations if applicable. 
+
+### What I did:
+```{sql}
+--| connection: con_traffic
+--| output.var: ma_statewide
+--| echo: true
+
+SELECT subject_race,
+    YEAR(date) AS year,
+    AVG(search_conducted) AS search_rate
+FROM ma_statewide_2020_04_01
+WHERE subject_race NOT IN ('unknown','other','NULL')
+GROUP BY subject_race, year
+ORDER BY subject_race, year;
+```
+
+I used SELECT to specify my variables of interest: subject_race, year (extracted from the date variable), and the search_rate (average of the binary search_conducted variable). I took this data FROM the MA statewide table from the Open Policing Project Data SQL database. I used WHERE to exclude traffic stops where subject_race was unknown, other, or NULL so that I could focus on the definitive race categories available (asian/pacific islander, black, hispanic, and white). This decision was also influenced by the lack of detailed information about when and why unknown, other, or NULL were used when recording data. I applied GROUP BY to subject_race and year so that the search_rate would be calculated for each race and each year. I also used ORDER BY on subject_race and year so that the resulting table would display the search rate for each race across the observed years. 
+
+### Table 2:
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code to print Table 2"
+
+knitr::kable(ma_statewide, format = "markdown")
+```
+
+In 2007, 6.37% of Hispanic subjects were searched, 5.25% of Black subjects, 3.00% of White subjects, and 2.49% of Asian/Pacific Islander subjects. In 2015, 2.08% of Hispanic subjects were searched, 1.24% of Black subjects, 0.68% of White subjects, and 0.49% of Asian/Pacific Islander subjects. It seems as though this order of search rates was consistent across all years. For each defined race (i.e., asian/pacific islander, black, hispanic, and white), the search rate generally decreased with each year (2007-2015).  
+
+### Plot 2:
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code to create Plot 2"
+
+bar_colors <- c("#fe5e5e", "#ffcb3d", "#88c452", "#324fcf")
+
+ma_statewide |>
+    ggplot(aes(x = year, 
+    y = search_rate, 
+    fill = subject_race)) +
+    scale_fill_manual(values = bar_colors) +
+    geom_col(position = "dodge") +
+    scale_x_continuous(breaks = seq(2007, 2015, by = 1)) +
+    scale_y_continuous(labels = scales::percent) +
+    theme(legend.position = "bottom") +
+    labs(x = "Year",
+    y = "Search Rate",
+    fill = "Subject Race",
+    title = "Massachusetts Traffic Stop Search Rates by Race, 2007-2015")
+```
+
+This graph allows us to see the search rates are highest for Hispanic subjects, followed by Black subjects, White subjects, then Asian/Pacific Islander subjects for each year of data. Though the search rates decrease signifcantly for each race throughout the years, the static relationship between each race's search rate implies that there is some consistent mechanism at work that is creating this order. 
+
+One explanation could be that racial bias among police officers is influencing them to be more suspect of certain races over others. If this is the case, it is interesting that the bias does not seem to have improved or changed at all over an 8-year period. Alternatively, it is possible that subjects of a given race are more likely to exhibit behavioral or physical characteristics (completely unrelated to race) that prompt searches more so than other races, but it would be hard to say that certain characteristics are, in fact, completelty unrelated to race.
+
+## Question 3: How frequently were individuals of each sex and race issued a citation (versus warning) in San Francisco traffic stops from 2006 to 2016?
+
+### What I plan to do:
+I anticipate the data wrangling process will be quite similar to the one I used for my second table and plot, but I will be adding in subject_sex as a variable. I will find the average of the citation_issued variable (binary variable, 0 = no citation, 1 = citation) to find the citation rate for each group. I will group by race, sex, and year so that the rates are calculated for each race-sex-year.
+
+### What I did:
+```{sql}
+--| connection: con_traffic
+--| output.var: sanfrancisco
+--| echo: true
+
+SELECT subject_race,
+    subject_sex,
+    YEAR(date) AS year,
+    AVG(citation_issued) AS citation_rate
+FROM ca_san_francisco_2020_04_01
+GROUP BY subject_race, year, subject_sex
+ORDER BY subject_race, year, subject_sex;
+```
+
+I used SELECT to pull out subject_race and subject_sex, and create year. I also used SELECT to create the citation_rate variable by taking the average of the citation_issued variable, which are the values I am interested in. I pulled this data FROM the San Francisco table from the Open Policing Project SQL database. I did not filter any observations, as the San Francisco data did not have unknown or NULL values for subject_race. I then used GROUP BY and ORDER BY on subject_race, subject_sex, and year to find the citation rate for each race-sex-year and order my table output by race, year, and sex.
+
+### Table 3:
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code to print Table 3"
+
+knitr::kable(sanfrancisco, format = "markdown")
+```
+
+The citation rates for male and female subjects of the same race were generally similar (within 1-3 percentage points of each other) for Asian/Pacific Islander subjects, with citation rates for male subjects tending to be slightly higher than those of female subjects. Black female subjects faced citation rates cconsistently higher (by 1-7 percentage points) than those of Black males. Hispanic female subjects similarly faced consistently higher (by 1-6 percentage points) citation rates than Hispanic male subjects. Within the race category of "other", female subjects tended to have higher citation rates than male subjects, though the gap was significantly larger in 2007 and 2014-2016 compared to other years. White male and female subjects had largely similar citation rates (1-3 percentage points difference), though White male citation rates remained higher than female rates for the last four years of data (2013-2016). The citation rates for Asian/Pacific Islander, Black, Hispanic, and White subjects consistently decreased during the observational period. The citation rates for subjects of an 'other' race increased significantly in 2014 and 2015, but had 2016 rates similar to those of 2007.
+
+### Plot 3:
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code to create Plot 2"
+
+bar_colors_sf <- c("#fe5e5e", "#ffcb3d", "#88c452", "#324fcf", "#845cdf")
+
+sanfrancisco |>
+    ggplot(aes(x = subject_race,
+    y = citation_rate, 
+    fill = subject_race)) +
+    scale_fill_manual(values = bar_colors_sf) +
+    geom_col(position = "dodge") +
+    facet_grid(subject_sex~year) +
+    scale_y_continuous(labels = scales::percent) +
+    theme(legend.position = "bottom",
+        axis.text.x = element_blank(),
+        axis.ticks.x = element_blank()) +
+    labs(x = "Year",
+    y = "Citation Rate",
+    fill = "Subject Race",
+    title = "San Francisco Traffic Stop Citation Rates by Race and Sex, 2006-2016")
+```
+
+I formatted my graph to facilitate different kinds of comparison than those highlighted in my table. In the graph, the relationship between citation rates for males and females of each race is clearly illustrated in each grid cell. For both males and females every year, amongst the definitive race categories ('asian/pacific islander', 'black', 'hispanic', and 'white'), citation rates were highest for Asian/Pacific Islanders. Citation rates were higher for white subjects than hispanic subjects for both sexes in most years, excluding 2009 and 2010 females. Across both sexes, Black subjects faced the lowest citation rate each year. Subjects identified as being of an 'other' race had citation rates higher than Black, Hispanic, and White subjects for both sexes every year except for males in 2007. 
+
+Similar to conclusions made based on the search rates for each race in the Massachusetts data, the consistency of the relationship between citation rates for Asian/Pacific Islander, Black, Hispanic, and White subjects, for both males and females, suggests structural racial biases that prevailed at least from 2007 to 2016 amongst San Francisco police officers.
+
+```{r}
+dbDisconnect(con_traffic, shutdown = TRUE)
+```

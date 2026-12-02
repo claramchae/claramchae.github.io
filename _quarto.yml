@@ -23,7 +23,11 @@ website:
       - text: Data Ethics
         menu: 
           - href: ethics.qmd
-            text: Social Media Platforms 
+            text: Social Media Platforms
+      - text: SQL
+        menu: 
+          - href: openpolicing.qmd
+            text: Stanford Open Policing Project
 
 format:
   html:

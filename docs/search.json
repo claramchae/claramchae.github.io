@@ -103,5 +103,12 @@
     "title": "Amazon Annual Reports",
     "section": "",
     "text": "Data source: TidyTuesday - Week 12 2025, curated by Gregory Vander Vinne\nThe following graph shows the frequency of five common sustainability “buzzwords” in Amazon’s annual reports from 2005 to 2023. Environment includes both “environment” and “environmental”, and sustainable includes both “sustainable” and “sustainability.”\n\n\nShow the code\nlibrary(tidyverse)\n\nreport_words_clean &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-25/report_words_clean.csv')\n\nbuzzwords &lt;- report_words_clean |&gt;\n    mutate(\n        sustainable = str_detect(word, \"sustainab\"),\n        environment = str_detect(word, \"environment\"),\n        climate = str_detect(word, \"climate\"),\n        carbon = str_detect(word, \"carbon\"),\n        emissions = str_detect(word, \"emission\")\n    ) |&gt;\n    group_by(year) |&gt;\n    summarize(across(sustainable:emissions, sum)) |&gt;\n    pivot_longer(cols = -year, names_to = \"word\", values_to = \"n\")\n\nggplot(data = buzzwords, aes(x = year, y = n)) +\n    geom_line(aes(color = word)) +\n    labs(\n        x = \"Year\",\n        y = \"Number of occurances\",\n        title = \"Frequency of sustainability buzzwords \\n in Amazon annual reports, 2005-2023\",\n        color = \"Buzzword\"\n    )"
+  },
+  {
+    "objectID": "openpolicing.html#data-source",
+    "href": "openpolicing.html#data-source",
+    "title": "claramchae.github.io",
+    "section": "Data source:",
+    "text": "Data source:\nPierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10."
   }
 ]

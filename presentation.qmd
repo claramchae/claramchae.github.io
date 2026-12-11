@@ -25,6 +25,7 @@ execute:
 
 ## Correct! The Office Lines!
 ![](photos/kaggle.png){fig-align="center"}
+Data source: [The Office Lines on Kaggle](https://www.kaggle.com/datasets/fabriziocominetti/the-office-lines/data), curated by [Fabrizio Cominetti](https://www.kaggle.com/fabriziocominetti). 
 
 ## The Office Lines data
 ```{r}

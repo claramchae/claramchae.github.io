@@ -1,0 +1,153 @@
+---
+title: "DS 002R Final Presentation"
+author: "Clara Chae"
+subtitle: "Friday, December 11, 2026"
+format:
+  revealjs:
+    scrollable: true
+    slide-number: true
+    show-slide-number: all
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+## Project 2: full text analysis
+- Choose a data set containing string / character data
+- Answer questions of interest (using string and reg ex skills learned in class) and tell a story about the data
+- Create at least two illustrative, well-labeled plots or tables
+
+## Can you guess which data set I chose..?
+::: {style="text-align: center;"}
+![(The birthday card my best friend gave me last month)](photos/office.png){width="55%"}
+:::
+
+## Correct! The Office Lines!
+![](photos/kaggle.png){fig-align="center"}
+
+## The Office Lines data
+```{r}
+library(tidyverse)
+office <- read.csv("theofficelines.csv")
+knitr::kable(head(office))
+```
+
+## Hmm... what's in the brackets?
+```{r}
+brackets <- office |>
+    filter(str_detect(Line, "\\[.*\\]"))
+knitr::kable(head(brackets))
+```
+
+## Are accents included?
+```{r}
+accents <- office |>
+    filter(str_detect(Line, "\\[.*accent.*\\]"))
+knitr::kable(accents)
+```
+
+## How many times were accents used?
+```{r}
+nrow(accents)
+```
+
+## Pulling the accent types out
+```{r}
+accents <- accents |>
+  mutate(accent_type = str_extract(Line, "(\\[.*accent.*\\])")) |>
+  select(accent_type, Character, Season, Episode_Number)
+
+knitr::kable(accents)
+```
+
+## Narrowing it down
+```{r}
+accents <- accents |>
+  mutate(accent_type = str_extract(accent_type, "(\\w+(?=\\s+accent))")) |>
+  select(accent_type, Character, Season, Episode_Number)
+
+knitr::kable(accents)
+```
+
+## Which distinct kinds of accents?
+```{r}
+types <- accents |>
+  distinct(accent_type)
+
+knitr::kable(types)
+```
+
+## More cleaning...
+```{r}
+accents <- accents |>
+  mutate(
+    accent_type = str_to_title(accent_type),
+            accent_type = replace_na(accent_type, "Unspecified"),
+            accent_type = as.factor(accent_type),
+            accent_type = fct_recode(accent_type, 
+                "New York" = "York",
+                "Clint Eastwood" = "Eastwood",
+                "Italian" = "Itialian",
+                "Vietnamese" = "Ping"),
+            accent_type = fct_collapse(accent_type, "Unspecified" = c("In", "Using", "Feigning", "Her", "With", "Same"))
+        )
+
+knitr::kable(accents)
+```
+
+## Double checking
+```{r}
+types <- accents |>
+  distinct(accent_type)
+
+knitr::kable(types)
+```
+
+## Who is using an accent? {.nostretch}
+```{r}
+ggplot(data = accents, aes(x = Character)) +
+    geom_bar(aes(fill = accent_type)) +
+    coord_flip() +
+    labs(title = "Accent Usage in The Office (by character)",
+        y = "Number of lines",
+        fill = "Accent Type",
+        color = "Accent Type")
+```
+
+- Who is "Jo"?
+- Can't distinguish between accent types!
+
+## Renaming "Jo" and creating an infrequent accent type bucket
+```{r}
+accents <- accents |>
+    mutate(Character = as.factor(Character),
+        Character = fct_recode(Character, "Michael" = "“Jo”"),
+        Character = fct_infreq(Character)
+    ) |>
+    mutate(accent_type1 = fct_lump_min(accent_type, 2),
+        accent_type1 = fct_rev(fct_infreq(accent_type1)))
+```
+
+## Assigning more distinguishable colors
+```{r}
+accent_colors <- c(
+  "#7244bb", "#F3C300", "#be79cd", "#f0aa55",
+  "#A1CAF1", "#BE0032", "#d3c59b", "#309e91",
+  "#78ab64", "#E68FAC", "#0067A5", "#ff6e2f", "#2fa1ff"
+)
+```
+
+## Final product! {.nostretch}
+```{r}
+ggplot(data = accents, aes(x = Character)) +
+    geom_bar(aes(fill = accent_type1)) +
+    coord_flip() +
+    labs(title = "Accent Usage in The Office (by character)",
+        y = "Number of lines",
+        fill = "Accent Type",
+        color = "Accent Type",
+        caption = "* Other includes accents used in fewer than two lines (i.e. New York, Yankee, Western, Spanish, Russian, Oriental, Jamaican, Irish, Indian, and Clint Eastwood)"
+    ) +
+    scale_fill_manual(values = accent_colors)
+```

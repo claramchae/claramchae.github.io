@@ -10,7 +10,7 @@ website:
     left:
       - href: index.qmd
         text: About
-      - text: Data Viz
+      - text: Data Visualizations
         menu:
           - href: country.qmd
             text: Country Music Lyrics
@@ -28,6 +28,10 @@ website:
         menu: 
           - href: openpolicing.qmd
             text: Stanford Open Policing Project
+      - text: Final Presentation
+        menu: 
+          - href: presentation.qmd
+            text: Final Presentation
 
 format:
   html:

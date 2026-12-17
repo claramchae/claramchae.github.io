@@ -10,7 +10,7 @@ website:
     left:
       - href: index.qmd
         text: About
-      - text: Data Visualizations
+      - text: R Projects
         menu:
           - href: country.qmd
             text: Country Music Lyrics
@@ -24,7 +24,7 @@ website:
         menu: 
           - href: ethics.qmd
             text: Social Media Platforms
-      - text: SQL
+      - text: SQL Projects
         menu: 
           - href: openpolicing.qmd
             text: Stanford Open Policing Project

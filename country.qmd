@@ -7,7 +7,7 @@ subtitle: "Data visualizations of US states mentioned in 2013-2019 Country Top 3
 **More data context:** Smith created a spreadsheet detailing every song that reached the Top 30 on [Billboard's Country Airplay](https://www.billboard.com/charts/country-airplay/) chart (which is unfortunately now only available to Billboard's Pro subscribers) from 2013 to 2019 (only partial data for 2013). His data includes song title, artist, featured artist, year the song entered the Top 30, lyrics, writers, and producers. One of Smith's followers, Dana Gibbon, helped him analyze the data and created the data notebook (linked above), summarizing and visualizing some of the insights shared in the video.
 
 ### My exploration
-What are country artists singing about? Gibbon's analysis provides some great summaries for the number of songs with lyrics including common word categories like vehicles, clothes, drinks, body, and general (e.g. "yeah", "night", "wanna", etc.). I was curious about how often songs mentioned certain states. Luckily, R has built-in data sets for state names and regions^[I used the state.name data set, which lists the state names in alphabetical order, and the state.regions data set, which lists the corresponding region for each of the states in the same order as state.names.]. I am inclined to assume that Southern states would be most frequently mentioned, but first checked this assumption. The four regions are: Northeast^[Maine, Massachusetts, New Hampshire, Rhode Island, Vermont, New Jersey, New York, and Pennsylvania], North Central^[Illinois, Indiana, Michigan, Ohio, Wisconsin, Iowa, Kansas, Minnesota, Missouri, Nebraska, North Dakota, and South Dakota], South^[Delaware, District of Columbia, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, West Virginia, Alabama, Kentucky, Mississippi, Tennessee, Arkansas, Louisiana, Oklahoma, andTexas], and West^[Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Wyoming, Alaska, California, Hawaii, Oregon, and Washington].
+What are country artists singing about? Gibbon's analysis provides some great summaries for the number of songs with lyrics including common word categories like vehicles, clothes, drinks, body, and general (e.g. "yeah", "night", "wanna", etc.). I was curious about how often songs mentioned certain states. Luckily, R has built-in data sets for state names and regions^[I used the state.name data set, which lists the state names in alphabetical order, and the state.regions data set, which lists the corresponding region for each of the states in the same order as state.names.]. I am inclined to assume that Southern states would be most frequently mentioned, but first checked this assumption. The four regions are: Northeast^[Maine, Massachusetts, New Hampshire, Rhode Island, Vermont, New Jersey, New York, and Pennsylvania], North Central^[Illinois, Indiana, Michigan, Ohio, Wisconsin, Iowa, Kansas, Minnesota, Missouri, Nebraska, North Dakota, and South Dakota], South^[Delaware, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, West Virginia, Alabama, Kentucky, Mississippi, Tennessee, Arkansas, Louisiana, Oklahoma, and Texas], and West^[Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Wyoming, Alaska, California, Hawaii, Oregon, and Washington].
 
 #### Step 1: explore state mentions by region
 ```{r}
@@ -33,6 +33,8 @@ by_region <- country_lyrics |>
     distinct(song, region) |>
     group_by(region) |>
     summarize(mentions = n())
+
+knitr::kable(by_region)
 ```
 
 ```{r}
@@ -61,17 +63,22 @@ by_region <- country_lyrics |>
 #| echo: true
 #| code-fold: true
 #| code-summary: "Show ggplot code"
+# Assign colors to each region
+region_colors <- c("#bdd431","#942464", "#084434", "#bf68a9")
+
 # Create a plot
 ggplot(data = by_region, aes(x = region, y = mentions)) +
-    geom_col() +
+    geom_col(aes(fill = region)) +
     labs(
         x = "United States region",
         y = "Number of songs",
         title = "States (by region) mentioned in 2013-2019 Country Top 30 lyrics"
-    )
+    ) +
+    theme(legend.position = "none") +
+    scale_fill_manual(values = region_colors)
 ```
 
-This plot clearly shows that Southern states were most frequently in 2013-2019 Country Top 30 songs. It is important to acknowledge, however, that the Southern region includes 17 states (including District of Columbia), while there are only 8 states in the North, 12 states in the North Central, and 13 states in the West. To further explore this, let's look into the most frequently mentioned states in general.
+Consistent with my prediction, the plot clearly shows that Southern states were most frequently mentioned in 2013-2019 Country Top 30 songs. It is important to acknowledge, however, that the Southern region includes 16 states, while there are only 8 states in the North, 12 states in the North Central, and 13 states in the West. To further explore this, let's look into the most frequently mentioned states in general.
 
 #### Step 2: explore state mentions in general
 I used a similar process to wrangle the data for state-specific mentions as I did in step 1.
@@ -83,10 +90,13 @@ I used a similar process to wrangle the data for state-specific mentions as I di
 by_state <- country_lyrics |>
     mutate(state = str_extract_all(lyrics, states_pattern)) |>
     unnest(state) |>
-    distinct(song, state) |>
-    group_by(state) |>
+    left_join(regions, by = "state") |>
+    distinct(song, state, region) |>
+    group_by(state, region) |>
     summarize(mentions = n()) |>
     arrange(desc(mentions))
+
+knitr::kable(by_state)
 ```
 
 ```{r}
@@ -95,12 +105,53 @@ by_state <- country_lyrics |>
 #| code-summary: "Show ggplot code"
 # Create a plot
 ggplot(data = by_state, aes(x = mentions, y = fct_reorder(state, mentions))) +
-    geom_col() +
+    geom_col(aes(fill = region)) +
     labs(
         x = "Number of songs",
         y = "State",
-        title = "States mentioned in 2013-2019 Country Top 30 lyrics"
-    )
+        title = "States mentioned in 2013-2019 Country Top 30 lyrics",
+        fill = "Region"
+    ) +
+    scale_fill_manual(values = region_colors)
 ```
 
-Interesting! I did not expect California, Colorado, nor New York to be within the top 10. I am curious as to why Tennessee is the most mentioned and wonder if there is any correlation to the home states of the artists on the Top 30. 
+Interesting! I did not expect California, Colorado, nor New York to be within the top 10. The plot also shows us that only 15 states were mentioned (at least by their full names) across all songs. Of these 15, 10 were Southern states, 3 were Western states, 1 is a Northeastern state, and 1 is a North Central state. I am curious as to why Tennessee is the most mentioned and wonder if there is any correlation to the home states of the artists on the Top 30. To further control for the number of states in each region when testing whether Southern states are mentioned more often than states in other regions, we can find the average frequency states in each region are mentioned.
+
+#### Step 3: explore average mentions per state, per region
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show data wrangling code"
+count_states <- regions |>
+    group_by(region) |>
+    summarize(count_states = n())
+
+averages <- by_state |>
+    group_by(region) |>
+    summarize(tot_mentions = sum(mentions)) |>
+    left_join(count_states, by = "region") |>
+    mutate(avg_mentions = tot_mentions/count_states)
+
+knitr::kable(averages)
+```
+
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show ggplot code"
+
+# Create plot
+ggplot(data = averages, aes(x = region, y = avg_mentions)) +
+    geom_col(aes(fill = region)) +
+    labs(
+        x = "Region",
+        y = "Average mentions per state",
+        title = "Average mentions per state, per region"
+    ) +
+    theme(legend.position = "none") +
+    scale_fill_manual(values = region_colors) # Referencing colors used in step 1 and 2 plots
+```
+
+This plot shows us that, when we account for the different number of states in each region, Southern states are, on average, more frequently mentioned in 2013-2019 Country Top 30 songs compared to states in other regions. In fact, relative to one another, the columns in this plot look quite similar to those in the plot created in step 1. 
+
+One might now wonder if Southern states listen to more country music in general, and whether there is any sort of causal relationship between country music popularity in a given state and the frequency in which that state is mentioned in top country song lyrics.

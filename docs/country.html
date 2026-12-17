@@ -135,10 +135,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">R</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R Projects</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-r">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-projects">    
         <li>
     <a class="dropdown-item" href="./country.html">
  <span class="dropdown-text">Country Music Lyrics</span></a>
@@ -169,10 +169,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sql" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">SQL</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sql-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SQL Projects</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-sql">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sql-projects">    
         <li>
     <a class="dropdown-item" href="./openpolicing.html">
  <span class="dropdown-text">Stanford Open Policing Project</span></a>
@@ -325,12 +325,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Show ggplot code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> by_state, <span class="fu">aes</span>(<span class="at">x =</span> mentions, <span class="at">y =</span> state)) <span class="sc">+</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a plot</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> by_state, <span class="fu">aes</span>(<span class="at">x =</span> mentions, <span class="at">y =</span> <span class="fu">fct_reorder</span>(state, mentions))) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_col</span>() <span class="sc">+</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"State"</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Number of songs"</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">x =</span> <span class="st">"Number of songs"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"State"</span>,</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">title =</span> <span class="st">"States mentioned in 2013-2019 Country Top 30 lyrics"</span></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
@@ -342,6 +342,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<p>Interesting! I did not expect California, Colorado, nor New York to be within the top 10. I am curious as to why Tennessee is the most mentioned and wonder if there is any correlation to the home states of the artists on the Top 30.</p>
 
 
 </section>

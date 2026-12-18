@@ -179,14 +179,14 @@
     "href": "country.html",
     "title": "States mentioned in Country Music Lyrics",
     "section": "",
-    "text": "Data: Country Music Lyrics, compiled by Grady Smith for his 2020 video “Every country song has these lyrics, right?”. Accessed via TidyTuesday Country Music Lyrics (08/25/2026), curated by Ntokebo Sosibo. See also Dana Gibbon’s analysis of the same data.\nMore data context: Smith created a spreadsheet detailing every song that reached the Top 30 on Billboard’s Country Airplay chart (which is unfortunately now only available to Billboard’s Pro subscribers) from 2013 to 2019 (only partial data for 2013). His data includes song title, artist, featured artist, year the song entered the Top 30, lyrics, writers, and producers. One of Smith’s followers, Dana Gibbon, helped him analyze the data and created the data notebook (linked above), summarizing and visualizing some of the insights shared in the video."
+    "text": "Data: Country Music Lyrics, compiled by Grady Smith for his 2020 video “Every country song has these lyrics, right?”. Accessed via TidyTuesday’s Country Music Lyrics (08/25/2026), curated by Ntokebo Sosibo. See also Dana Gibbon’s analysis of the same data."
   },
   {
     "objectID": "country.html#footnotes",
     "href": "country.html#footnotes",
     "title": "States mentioned in Country Music Lyrics",
     "section": "Footnotes",
-    "text": "Footnotes\n\n\nI used the state.name data set, which lists the state names in alphabetical order, and the state.regions data set, which lists the corresponding region for each of the states in the same order as state.names.↩︎\nMaine, Massachusetts, New Hampshire, Rhode Island, Vermont, New Jersey, New York, and Pennsylvania↩︎\nIllinois, Indiana, Michigan, Ohio, Wisconsin, Iowa, Kansas, Minnesota, Missouri, Nebraska, North Dakota, and South Dakota↩︎\nDelaware, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, West Virginia, Alabama, Kentucky, Mississippi, Tennessee, Arkansas, Louisiana, Oklahoma, and Texas↩︎\nArizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Wyoming, Alaska, California, Hawaii, Oregon, and Washington↩︎"
+    "text": "Footnotes\n\n\nI used the state.name data set, which lists the state names in alphabetical order, and the state.regions data set, which lists the corresponding region for each of the states in the same order as state.names.↩︎\nMaine, Massachusetts, New Hampshire, Rhode Island, Vermont, New Jersey, New York, and Pennsylvania↩︎\nIllinois, Indiana, Michigan, Ohio, Wisconsin, Iowa, Kansas, Minnesota, Missouri, Nebraska, North Dakota, and South Dakota↩︎\nDelaware, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, West Virginia, Alabama, Kentucky, Mississippi, Tennessee, Arkansas, Louisiana, Oklahoma, and Texas↩︎\nArizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Wyoming, Alaska, California, Hawaii, Oregon, and Washington↩︎\nhttps://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-25/readme.md↩︎"
   },
   {
     "objectID": "ethics.html",
@@ -226,8 +226,15 @@
   {
     "objectID": "amazon.html",
     "href": "amazon.html",
-    "title": "Amazon Annual Reports",
+    "title": "Buzzwords in Amazon Annual Reports",
     "section": "",
-    "text": "Data source: TidyTuesday - Week 12 2025, curated by Gregory Vander Vinne\nThe following graph shows the frequency of five common sustainability “buzzwords” in Amazon’s annual reports from 2005 to 2023. Environment includes both “environment” and “environmental”, and sustainable includes both “sustainable” and “sustainability.”\n\n\nShow the code\nlibrary(tidyverse)\n\nreport_words_clean &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-25/report_words_clean.csv')\n\nbuzzwords &lt;- report_words_clean |&gt;\n    mutate(\n        sustainable = str_detect(word, \"sustainab\"),\n        environment = str_detect(word, \"environment\"),\n        climate = str_detect(word, \"climate\"),\n        carbon = str_detect(word, \"carbon\"),\n        emissions = str_detect(word, \"emission\")\n    ) |&gt;\n    group_by(year) |&gt;\n    summarize(across(sustainable:emissions, sum)) |&gt;\n    pivot_longer(cols = -year, names_to = \"word\", values_to = \"n\")\n\nggplot(data = buzzwords, aes(x = year, y = n)) +\n    geom_line(aes(color = word)) +\n    labs(\n        x = \"Year\",\n        y = \"Number of occurances\",\n        title = \"Frequency of sustainability buzzwords \\n in Amazon annual reports, 2005-2023\",\n        color = \"Buzzword\"\n    )"
+    "text": "Data: TidyTuesday’s Text Data from Amazon’s Annual Reports (03/25/2025), curated by Gregory Vander Vinne."
+  },
+  {
+    "objectID": "amazon.html#footnotes",
+    "href": "amazon.html#footnotes",
+    "title": "Buzzwords in Amazon Annual Reports",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nAmazon’s sustainability reports↩︎\nText Data from Amazon’s Annual Reports, TidyTuesday↩︎\nAmazon’s sustainability page↩︎\nAmazon’s Annual Reports↩︎\nAmazon’s 2008 Annual Report↩︎\nManual exploration also allowed me to clarify that 2008 in the data refers to the annual report published in 2009 about the 2008 calendar year, rather than the annual report published in 2008 about the 2007 calendar year.↩︎\nAmazon’s 2014 Annual Report↩︎"
   }
 ]

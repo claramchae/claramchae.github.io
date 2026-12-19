@@ -1,0 +1,108 @@
+---
+title: Is climate change real?
+subtitle: Testing whether average annual surface temperatures are actually increasing
+date: 12-18-2026
+date-modified: last-modified
+---
+**Data:** Yearly Average Temperature, accessed through [ClimateChangeTracker.org](https://climatechangetracker.org/global-warming/yearly-average-temperature), from [Indicators of Global Climate Change 2025](https://essd.copernicus.org/articles/18/3889/2026/)^[Indicators of Global Climate Change is the average of four sources of annual average temperature: [HadCRUT5](https://www.metoffice.gov.uk/hadobs/hadcrut5/), [NOAA Global Temp](https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp), [Berkeley Earth](https://berkeleyearth.org/data/), and [Kadow et al.](https://www.nature.com/articles/s41561-020-0582-5#citeas)]. 
+
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code"
+library(tidyverse)
+library(knitr)
+
+temps <- readr::read_csv("ClimateChangeTracker.csv")
+
+temps <- temps |>
+    mutate(year = key, temp = c) |>
+    select(year, temp)
+```
+
+## Motivation
+My title is a bit ambitious, but I will explore whether the 30-year average annual surface temperature has increased since 1951-1980 and if the difference is attributable to random chance. I am an Environmental Analysis major and anticipate pursuing a career centered around mitigating climate change. In other words, I am a firm "believer" in climate change.^[Though, I don't really think it's a matter of believing, but rather acknowledging objective evidence.] Nonetheless, I think it will be interesting to test the climate change hypothesis (or rather, test the anti-climate change hypothesis) myself using data science skills obtained this past semester. 
+
+I will test my hypothesis by calculating the actual observed statistic: difference in mean annual global surface temperature for the past 30 years (1996-2025) compared to the commonly-used 1951-1980 baseline period. I will then randomly shuffle average annual temperatures from 1951 to 2025 and re-calculate this observed statistic many times to create a sampling distribution based on the null hypothesis of random chance. I will then calculate the probability of getting a result as extreme as my observed statistic. If this p-value is less than 0.05, there is evidence against the null hypothesis.
+
+## Description of data
+| variable | definition |
+|---|---|
+| year | year of data |
+| temp | Yearly average temperature in °C|
+
+## Hypotheses
+**Null hypothesis:** annual average surface temperatures have increased since 1950.
+
+**Alternative hypothesis:** annual average surface temperatures have remained the same since 1950.
+
+## Test statistic
+The test statistic will be the difference, in °C, of average annual surface temperatures between two 30-year periods: 1996-2025 and 1951-1980. 
+
+**The observed test statistic:**
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code"
+
+# Keeping only 1951-1980 and 1996-2025, then assigning "baseline" to the first period and "present" to the second
+periods <- temps |>
+    filter(year >= 1951 & year <= 1980 | year >= 1996 & year <= 2025) |>
+    mutate(period = ifelse(year <= 1980, "baseline", "present"))
+
+# Calculating the observed difference in average temperatures between the two periods
+observed <- periods |>
+    group_by(period) |>
+    summarize(mean_temp = mean(temp)) |>
+    pivot_wider(names_from = period, values_from = mean_temp) |>
+    mutate(diff = present - baseline)
+
+kable(observed)
+```
+
+## Creating the null distribution
+```{r}
+#| echo: true
+#| code-fold: true
+#| fig-alt: Histogram of 1,000 permutations of differences in average temperatures. The distribution is centered around 0 °C and ranges from around −0.3 to 0.3 °C. A vertical line marks the observed difference of around 0.73 °C, which is far to the right of all of the visible parts of the null distribution.
+#| code-summary: "Show the code"
+# Creating a function that shuffles the annual temperatures randomly then re-calculates the difference in means
+perm <- function(rep, data) {
+    data |>
+        mutate(temp_perm = sample(temp, replace = FALSE)) |>
+        group_by(period) |>
+        summarize(mean_temp = mean(temp_perm)) |>
+        pivot_wider(names_from = period, values_from = mean_temp) |>
+        mutate(diff = present - baseline, rep = rep)
+}
+
+# map() allows us to run our perm() function 1000 times and create the null distribution
+set.seed(0)
+perms <- map(c(1:1000), perm, data = periods) |>
+    list_rbind()
+
+# Visualizing the null distribution
+ggplot(data = perms, aes(x = diff)) +
+    geom_histogram(fill = "#bdd431") +
+    geom_vline(aes(xintercept = 0.734, color = "#942464")) +
+    theme(legend.position = "none") +
+    labs(
+        x = "Sampled difference in average temperatures (in °C)",
+        y = "Frequency",
+        title = "Null sampling distribution of differences in average temperatures compared to observed difference"
+    )
+```
+
+## Finding the p-value
+```{r}
+#| echo: true
+#| code-fold: true
+#| code-summary: "Show the code"
+p_val <- perms |>
+    summarize(p_val = mean(diff >= 0.734))
+
+kable(p_val)
+```
+
+## Conclusions
+In 1,000 permutations, the sampled difference in average temperatures did not equal nor exceed the observed difference in average temperatures. This means the p-value is < 0.001, which is evidence against the null hypothesis that average annual surface temperatures were not different in 1951-1980 compared to 1996-2025. This supports the hypothesis that temperatures in 1996-2025 were actually higher than temperatures in 1951-1980. This is not necessarily the same as proving climate change is happening, but it is one of many arguments against claims that observed temperature variations are solely due to random chance.

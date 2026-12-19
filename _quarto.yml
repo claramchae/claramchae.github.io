@@ -18,6 +18,8 @@ website:
             text: Amazon Annual Reports
           - href: office.qmd
             text: The Office Lines
+          - href: climatechange.qmd
+            text: Climate Change
           - href: roomdraw.qmd
             text: Pomona College Room Draw
       - text: Data Ethics
@@ -30,7 +32,7 @@ website:
             text: Stanford Open Policing Project
       - text: Final Presentation
         menu: 
-          - href: presentation.qmd
+          - href: final_presentation.qmd
             text: Final Presentation
 
 format:

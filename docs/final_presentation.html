@@ -1,0 +1,2958 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Clara Chae">
+
+<title>DS 002R Final Presentation – claramchae.github.io</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-05df949762d60762f9e79f7aa16ccc57.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">claramchae.github.io</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-r-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">R Projects</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-r-projects">    
+        <li>
+    <a class="dropdown-item" href="./country.html">
+ <span class="dropdown-text">Country Music Lyrics</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./amazon.html">
+ <span class="dropdown-text">Amazon Annual Reports</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./office.html">
+ <span class="dropdown-text">The Office Lines</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./roomdraw.html">
+ <span class="dropdown-text">Pomona College Room Draw</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-ethics" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Ethics</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-ethics">    
+        <li>
+    <a class="dropdown-item" href="./ethics.html">
+ <span class="dropdown-text">Social Media Platforms</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-sql-projects" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">SQL Projects</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-sql-projects">    
+        <li>
+    <a class="dropdown-item" href="./openpolicing.html">
+ <span class="dropdown-text">Stanford Open Policing Project</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-final-presentation" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Final Presentation</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-final-presentation">    
+        <li>
+    <a class="dropdown-item" href="./final_presentation.html">
+ <span class="dropdown-text">Final Presentation</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#project-2-full-text-analysis" id="toc-project-2-full-text-analysis" class="nav-link active" data-scroll-target="#project-2-full-text-analysis">Project 2: full text analysis</a></li>
+  <li><a href="#correct-the-office-lines" id="toc-correct-the-office-lines" class="nav-link" data-scroll-target="#correct-the-office-lines">Correct! The Office Lines!</a></li>
+  <li><a href="#the-office-lines-data" id="toc-the-office-lines-data" class="nav-link" data-scroll-target="#the-office-lines-data">The Office Lines data</a></li>
+  <li><a href="#hmm-whats-in-the-brackets" id="toc-hmm-whats-in-the-brackets" class="nav-link" data-scroll-target="#hmm-whats-in-the-brackets">Hmm… what’s in the brackets?</a></li>
+  <li><a href="#are-accents-included" id="toc-are-accents-included" class="nav-link" data-scroll-target="#are-accents-included">Are accents included?</a></li>
+  <li><a href="#how-many-times-were-accents-used" id="toc-how-many-times-were-accents-used" class="nav-link" data-scroll-target="#how-many-times-were-accents-used">How many times were accents used?</a></li>
+  <li><a href="#pulling-the-accent-types-out" id="toc-pulling-the-accent-types-out" class="nav-link" data-scroll-target="#pulling-the-accent-types-out">Pulling the accent types out</a></li>
+  <li><a href="#narrowing-it-down" id="toc-narrowing-it-down" class="nav-link" data-scroll-target="#narrowing-it-down">Narrowing it down</a></li>
+  <li><a href="#which-distinct-kinds-of-accents" id="toc-which-distinct-kinds-of-accents" class="nav-link" data-scroll-target="#which-distinct-kinds-of-accents">Which distinct kinds of accents?</a></li>
+  <li><a href="#more-cleaning" id="toc-more-cleaning" class="nav-link" data-scroll-target="#more-cleaning">More cleaning…</a></li>
+  <li><a href="#double-checking" id="toc-double-checking" class="nav-link" data-scroll-target="#double-checking">Double checking</a></li>
+  <li><a href="#who-is-using-an-accent" id="toc-who-is-using-an-accent" class="nav-link" data-scroll-target="#who-is-using-an-accent">Who is using an accent?</a></li>
+  <li><a href="#renaming-jo-and-creating-an-infrequent-accent-type-bucket" id="toc-renaming-jo-and-creating-an-infrequent-accent-type-bucket" class="nav-link" data-scroll-target="#renaming-jo-and-creating-an-infrequent-accent-type-bucket">Renaming “Jo” and creating an infrequent accent type bucket</a></li>
+  <li><a href="#assigning-more-distinguishable-colors" id="toc-assigning-more-distinguishable-colors" class="nav-link" data-scroll-target="#assigning-more-distinguishable-colors">Assigning more distinguishable colors</a></li>
+  <li><a href="#final-product" id="toc-final-product" class="nav-link" data-scroll-target="#final-product">Final product!</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="final_presentation.html"><i class="bi bi-file-slides"></i>RevealJS</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">DS 002R Final Presentation</h1>
+<p class="subtitle lead">Friday, December 11, 2026</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Clara Chae </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="project-2-full-text-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="project-2-full-text-analysis">Project 2: full text analysis</h2>
+<ul>
+<li>Choose a data set containing string / character data</li>
+<li>Answer questions of interest (using string and reg ex skills learned in class) and tell a story about the data</li>
+<li>Create at least two illustrative, well-labeled plots or tables</li>
+</ul>
+</section>
+<section id="correct-the-office-lines" class="level2">
+<h2 class="anchored" data-anchor-id="correct-the-office-lines">Correct! The Office Lines!</h2>
+<p><img src="photos/kaggle.png" class="img-fluid quarto-figure quarto-figure-center"> Data source: <a href="https://www.kaggle.com/datasets/fabriziocominetti/the-office-lines/data">The Office Lines on Kaggle</a>, curated by <a href="https://www.kaggle.com/fabriziocominetti">Fabrizio Cominetti</a>.</p>
+</section>
+<section id="the-office-lines-data" class="level2">
+<h2 class="anchored" data-anchor-id="the-office-lines-data">The Office Lines data</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>office <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"theofficelines.csv"</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(office))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 0%">
+<col style="width: 1%">
+<col style="width: 93%">
+<col style="width: 1%">
+<col style="width: 2%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">X</th>
+<th style="text-align: left;">Character</th>
+<th style="text-align: left;">Line</th>
+<th style="text-align: right;">Season</th>
+<th style="text-align: right;">Episode_Number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">All right Jim. Your quarterlies look very good. How are things at the library?</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: left;">Oh, I told you. I couldn’t close it. So…</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">So you’ve come to the master for guidance? Is this what you’re saying, grasshopper?</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: left;">Actually, you called me in here, but yeah.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">All right. Well, let me show you how it’s done.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[on the phone] Yes, I’d like to speak to your office manager, please. Yes, hello. This is Michael Scott. I am the Regional Manager of Dunder Mifflin Paper Products. Just wanted to talk to you manager-a-manger. [quick cut scene] All right. Done deal. Thank you very much, sir. You’re a gentleman and a scholar. Oh, I’m sorry. OK. I’m sorry. My mistake. [hangs up] That was a woman I was talking to, so… She had a very low voice. Probably a smoker, so… [Clears throat] So that’s the way it’s done.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="hmm-whats-in-the-brackets" class="level2">
+<h2 class="anchored" data-anchor-id="hmm-whats-in-the-brackets">Hmm… what’s in the brackets?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>brackets <span class="ot">&lt;-</span> office <span class="sc">|&gt;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Line, <span class="st">"</span><span class="sc">\\</span><span class="st">[.*</span><span class="sc">\\</span><span class="st">]"</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">head</span>(brackets))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 0%">
+<col style="width: 1%">
+<col style="width: 93%">
+<col style="width: 1%">
+<col style="width: 2%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">X</th>
+<th style="text-align: left;">Character</th>
+<th style="text-align: left;">Line</th>
+<th style="text-align: right;">Season</th>
+<th style="text-align: right;">Episode_Number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[on the phone] Yes, I’d like to speak to your office manager, please. Yes, hello. This is Michael Scott. I am the Regional Manager of Dunder Mifflin Paper Products. Just wanted to talk to you manager-a-manger. [quick cut scene] All right. Done deal. Thank you very much, sir. You’re a gentleman and a scholar. Oh, I’m sorry. OK. I’m sorry. My mistake. [hangs up] That was a woman I was talking to, so… She had a very low voice. Probably a smoker, so… [Clears throat] So that’s the way it’s done.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">8</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">If you think she’s cute now, you should have seen her a couple of years ago. [growls]</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">15</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">People say I am the best boss. They go, “God we’ve never worked in a place like this before. You’re hilarious.” “And you get the best out of us.” [shows the camera his WORLD’S BEST BOSS mug] I think that pretty much sums it up. I found it at Spencer Gifts.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">[singing] Shall I play for you? Pa rum pump um pum [Imitates heavy drumming] I have no gifts for you. Pa rum pump um pum [Imitates heavy drumming]</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">24</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[Strains, grunts] What?</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">29</td>
+<td style="text-align: left;">Jan</td>
+<td style="text-align: left;">[on her cell phone] Just before lunch. That would be great.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="are-accents-included" class="level2">
+<h2 class="anchored" data-anchor-id="are-accents-included">Are accents included?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>accents <span class="ot">&lt;-</span> office <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">filter</span>(<span class="fu">str_detect</span>(Line, <span class="st">"</span><span class="sc">\\</span><span class="st">[.*accent.*</span><span class="sc">\\</span><span class="st">]"</span>))</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(accents)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 1%">
+<col style="width: 1%">
+<col style="width: 93%">
+<col style="width: 1%">
+<col style="width: 2%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">X</th>
+<th style="text-align: left;">Character</th>
+<th style="text-align: left;">Line</th>
+<th style="text-align: right;">Season</th>
+<th style="text-align: right;">Episode_Number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">451</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">Outback steakhouse. [Australian accent] I’m Australian, mate!</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">474</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[Voice raised, Indian accent] Kelly, how are you?</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">480</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: left;">[Itialian accent]Maybe some spagh-etti.</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2272</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[in a stereotypical oriental accent] Herro everybodeeee. I’m gonna cwall Jan Revinson-Gould.</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">10487</td>
+<td style="text-align: left;">Alan</td>
+<td style="text-align: left;">[French accent] Freedom fries for the table.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">12347</td>
+<td style="text-align: left;">Karen</td>
+<td style="text-align: left;">[recording] [in bad Italian accent] Dis is Kar-en Fill-uh-pel-li. Please leava me da message. A bon danza.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16227</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">[English accent] William Dolittle at your service. A.K.A., Will Do.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16244</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: left;">OK, Angela. I love your enthusiasm. All you need to know how to do is pick up the phone and say “Customer Service, this is Kelly!” Except don’t say “Kelly,” say your own name. Or if you’re bored, you can just make up a name. Like one time, I said I was Bridget Jones, [in an English accent] and I talked like this for the whole conversation!</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16245</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: left;">Oh! Can I be [horrible Australian accent] Australian, mate?</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16246</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: left;">[in accent] Absolutely!</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16247</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: left;">[in accent] ‘ello, mate!</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16248</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: left;">[in accent] I like ice cream! I need a boyfriend.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">16249</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: left;">[in accent] I like ice cream too, mate. Alligators and dingo babies.</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">19530</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[Spanish accent] Senor, are you happy with your—</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20518</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: left;">[Irish accent] Angela’s Ashes, top o’ the morning to us. Frankie’s prose is funnier than a pot of gold, say I.</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">24387</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">[cockney accent] Consider yourself… at home!</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25439</td>
+<td style="text-align: left;">Meredith</td>
+<td style="text-align: left;">[British accent] Hello.</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">27357</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">[in a British accent] A throne for your highness.</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">28285</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">Well here we all are. Alone but together. No flowers for us. [in a Mexican accent] Relationships, we don’t need no stinking relationships. I think we should all go around and tell our worst relationship story, and then get past it, just blow through it, yeah? Kelly, what about Ryan? He treated you pretty terribly, yeah?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28492</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">[in Russian accent] We will ask the questions!</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">28767</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">[in accent] When you are done, open the door. … Hello in there?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">28937</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">Ehh… [in accent] well it’s a very intriguing concept, isn’t it? Um… hmmm..[makes weird noises to stall, Dwight enters] Michael is starting his own paper company. What do you think about that?</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">30975</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: left;">[in a New York accent] Have ya hoyd the news? Extry! Extry! Read all about it!</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34161</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: left;">I’ll go. [stands up, begins speaking with a southern accent] My name is Deborah U. Tante. Deb for short.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34179</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[accent] Sir, there has been a murder, and you are a suspect.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34200</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[accent] Whoa. What’s this strange Yankee accent coming out of your mouth, son? This here’s Savannah.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34201</td>
+<td style="text-align: left;">Oscar</td>
+<td style="text-align: left;">[tries to speak in a high-pitched southern accent] This plantation, we’re running low on greenbacks. We’re having problems paying the people who give us the seeds and the dirt. We can’t pay… [in regular voice] – Michael, I can’t – Basically it could mean a lot of things, but it is unprecedented, so it’s cause for concern.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34203</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">No no no no no no no. [accent] I’m going to skip forward to a relevant clue. Here we go.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34206</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[accent] Are you going to believe that? That is a mis- that’s a misdirection. We still don’t know who the murderer is. [everyone leaves] Nellie Nutmeg, come back in here. I can’t do this myself. Voodoo Mama Juju… what am I gonna do?</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34214</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[accent] I do believe you have me mistaken, my name is Caleb Crawdad. Y’all skedaddled way too soon. We need to reopen this case.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34221</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: left;">[accent] Of course, Nathaniel.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34223</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: left;">[accent] Where are you taking me?</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34224</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">[accent] Well, finest steakhouse in all Savannah.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34225</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: left;">[accent] Savannah? That’s a far way from Scranton.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34244</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[comes into Jim’s office using accent] Deb, what in the world – do you have the vapors?</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34247</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: left;">I should just go. [accent] Where to now Caleb?</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34258</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[accent] Oh, you startled me. My stars, my heart nearly leapt out of my chest. What can I do you for?</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">34278</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: left;">Well there is some bad news. [accent] There has been another murder.</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">34298</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: left;">[accent] It wasn’t me. I’m not goin’ down for this!</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">35457</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">Well maybe they ran away, because the pizza was like, [imitating Italian accent] “Hey, get out of here, you stupid strawberries.”</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">36852</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[feigning accent] Hey, Jim, Jim – where, where do I find the Black Pearl?</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">37663</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">Ok. As some of you may know, I have a very special connection with Secretary’s Day in the form of that 115 pound moonbeam over there named Erin Hannon. To a lot of you she may just be the person who brings you your fax comformations. But to me, she is my girlfriend… in addition to being the person who brings me my fax comformations. So I wrote [starts to use a British accent] a little ditty. That I would like to play for all of you right now. It’s a little tune called Secretary of Love. A one, a two, a one, two, three..</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">39409</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">[in a cockney accent] I think he’s got it!</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">42260</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: left;">[weak Clint Eastwood accent] Well, well, well, if it isn’t Michael Scott. You old bastard.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">42261</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[imitating her accent] Well, I never thought I’d see your face around these parts, you old bastard.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">42282</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">Isn’t it wonderful? We love it here. Don’t you love it? All right, let me show you to your desk. [in a stereotyped Mexican accent] I show you to your desk.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">42283</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: left;">[in the same accent] Watch out for my guns they’re both loaded. [makes gun noises]</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">43130</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: left;">[with accent] It’s a very strong coffee with milk from a goat.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">43227</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: left;">[with accent] Wonderful seminar!</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">44043</td>
+<td style="text-align: left;">Billy</td>
+<td style="text-align: left;">[Andy as a bar tender with a Brooklyn accent] You don’t looks so good, what’s got ya down?</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">44239</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">This is a sick computer! Gwen Stefani has this computer! [to Pam, in a fake British accent] Uhhh, Pamela! What does a guy have to do to get, ahem, one of them?</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">44393</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: left;">[using fake Southern accent, on the phone with Todd Packer, Dwight is also with Jim] Absolutely, now when you get down there, Jo’s a little bit, uh, forgetful. So she may have locked the gate, but what you’re gonna do is go ahead, hop it, and just head back to the pool. [Michael walks in on Jim and Dwight]</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">44396</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">[also In southern accent] And you make sure to get down there and check out that Harry Potter World.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">44431</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: left;">[Brooklyn accent] You ahh.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">45099</td>
+<td style="text-align: left;">Deangelo</td>
+<td style="text-align: left;">[bad Australian accent attempt] THE DUNDIES!</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">45100</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[also in a poor Australian accent] The Dundies!</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">45126</td>
+<td style="text-align: left;">“Jo”</td>
+<td style="text-align: left;">[Michael dressed as Jo Bennett, using a bad Southern accent] DeAngelo! We’re in serious horse manure here! The Dundies are tonight! And we ain’t got no host!</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">45573</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">[the office looks up expectantly] Ummm… Hm… No.&nbsp;[changing his mind] No.&nbsp;There’s a special guest that I would like to invite to say one last goodbye. So here he comes, he’s coming right in. [walks out and then back in, now using a Vietnamese accent] Oh hi everybody, it’s Ping! [the office groans] And I’m here to say goodbye to all you wonderful people! Thank you everybody! You’ve been so wonderful! [only Kevin is laughing. Stanley tries to leave. Michael hugs him] I ruv you all! I ruv you very much!</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">45575</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: left;">Sure. [Ping accent] Be right out!</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">46028</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">[enters with a cowboy hat, speaking with a Western accent] Yee-haw! Whoo-hoo! [imitates gunfire] Howdy, partners! It’s me, Gun-Safety Dwight! And I’m the rootin’-est– [removes hat] I can’t do this. Um, look. Obviously, a gun went off under my watch, and I’m launching a full investigation.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">46480</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">[in a cheesy French accent] Assistant Regional Manager.</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">51402</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">English peoples’ main use today is judging American talent. [British accent] You’re crap. You’re wonderful. [back to American] They’re mean, but they’re incisive.</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">51472</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">Who is ready for dinner? “oh, I bet it’s pizza, or tacos, or something stupid”. No.&nbsp;[claps] I went south of the border for this. And then I went south of that border. And we have ourselves… [takes foil off tray] [Jamaican accent] A Jamaican feast, mon!</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">51722</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: left;">Test launch day, people. Now, I would like to fill you in on a little secret about me to inspire you today. Now, I know you probably all think I’m this patrician goddess. But here’s the truth. I was born in the little working class town of Basildon, and until the age of 32, [cockney accent] I talked like this, which was bloody horrendous, innit? I came from dirt, no lower than … what’s lower than dirt?</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">52341</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: left;">So what is going on? That does seem to be the question, doesn’t it? [in American accent] Hey, this is messed up, bro. Who is this weird lady? [normal voice] I know. It’s a lot. So, who knows what’s going on? Anyone? You, yes. Wait, I am very good at intuiting names. Is it… chumbo?</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">52343</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: left;">So no one can tell me what’s going on. Well, let me illuminate things for you. We are getting to know each other. [in American accent] But why, m’lady? [in normal voice] Because I am your new manager.</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">53112</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">[British accent] No.</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">54362</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: left;">I feared Nellie had some sort of a plan but she used a ridiculous font. Huh. [in a fake English accent] You don’t have a plan.</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">59605</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">[Australian accent] Well, what can’t I do? Right, I can sing, I can dance, I can play the banjo, innit? And if you hadn’t noticed, I’ve got a pretty good British accent.</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">60055</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: left;">[cockney accent] Nothing is impossible to him who will try. [normal] Alexander the Great, if he were cockney.</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="how-many-times-were-accents-used" class="level2">
+<h2 class="anchored" data-anchor-id="how-many-times-were-accents-used">How many times were accents used?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(accents)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 70</code></pre>
+</div>
+</div>
+</section>
+<section id="pulling-the-accent-types-out" class="level2">
+<h2 class="anchored" data-anchor-id="pulling-the-accent-types-out">Pulling the accent types out</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>accents <span class="ot">&lt;-</span> accents <span class="sc">|&gt;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">accent_type =</span> <span class="fu">str_extract</span>(Line, <span class="st">"(</span><span class="sc">\\</span><span class="st">[.*accent.*</span><span class="sc">\\</span><span class="st">])"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(accent_type, Character, Season, Episode_Number)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(accents)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 93%">
+<col style="width: 2%">
+<col style="width: 1%">
+<col style="width: 3%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">accent_type</th>
+<th style="text-align: left;">Character</th>
+<th style="text-align: right;">Season</th>
+<th style="text-align: right;">Episode_Number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">[Australian accent]</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[Voice raised, Indian accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[Itialian accent]</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in a stereotypical oriental accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[French accent]</td>
+<td style="text-align: left;">Alan</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[recording] [in bad Italian accent]</td>
+<td style="text-align: left;">Karen</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[English accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in an English accent]</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[horrible Australian accent]</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in accent]</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in accent]</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in accent]</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in accent]</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[Spanish accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[Irish accent]</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[cockney accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[British accent]</td>
+<td style="text-align: left;">Meredith</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in a British accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in a Mexican accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in Russian accent]</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in accent]</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in accent] well it’s a very intriguing concept, isn’t it? Um… hmmm..[makes weird noises to stall, Dwight enters]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in a New York accent]</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[stands up, begins speaking with a southern accent]</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[tries to speak in a high-pitched southern accent] This plantation, we’re running low on greenbacks. We’re having problems paying the people who give us the seeds and the dirt. We can’t pay… [in regular voice]</td>
+<td style="text-align: left;">Oscar</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[accent] Are you going to believe that? That is a mis- that’s a misdirection. We still don’t know who the murderer is. [everyone leaves]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[comes into Jim’s office using accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[accent]</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[imitating Italian accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[feigning accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[starts to use a British accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in a cockney accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[weak Clint Eastwood accent]</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[imitating her accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in a stereotyped Mexican accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in the same accent] Watch out for my guns they’re both loaded. [makes gun noises]</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[with accent]</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[with accent]</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[Andy as a bar tender with a Brooklyn accent]</td>
+<td style="text-align: left;">Billy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[to Pam, in a fake British accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[using fake Southern accent, on the phone with Todd Packer, Dwight is also with Jim] Absolutely, now when you get down there, Jo’s a little bit, uh, forgetful. So she may have locked the gate, but what you’re gonna do is go ahead, hop it, and just head back to the pool. [Michael walks in on Jim and Dwight]</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[also In southern accent]</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[Brooklyn accent]</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[bad Australian accent attempt]</td>
+<td style="text-align: left;">Deangelo</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[also in a poor Australian accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[Michael dressed as Jo Bennett, using a bad Southern accent]</td>
+<td style="text-align: left;">“Jo”</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[the office looks up expectantly] Ummm… Hm… No.&nbsp;[changing his mind] No.&nbsp;There’s a special guest that I would like to invite to say one last goodbye. So here he comes, he’s coming right in. [walks out and then back in, now using a Vietnamese accent] Oh hi everybody, it’s Ping! [the office groans] And I’m here to say goodbye to all you wonderful people! Thank you everybody! You’ve been so wonderful! [only Kevin is laughing. Stanley tries to leave. Michael hugs him]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[Ping accent]</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[enters with a cowboy hat, speaking with a Western accent] Yee-haw! Whoo-hoo! [imitates gunfire] Howdy, partners! It’s me, Gun-Safety Dwight! And I’m the rootin’-est– [removes hat]</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in a cheesy French accent]</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[British accent] You’re crap. You’re wonderful. [back to American]</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[claps] I went south of the border for this. And then I went south of that border. And we have ourselves… [takes foil off tray] [Jamaican accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[cockney accent]</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[in American accent] Hey, this is messed up, bro. Who is this weird lady? [normal voice]</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in American accent] But why, m’lady? [in normal voice]</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[British accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[in a fake English accent]</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">[Australian accent]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">[cockney accent] Nothing is impossible to him who will try. [normal]</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="narrowing-it-down" class="level2">
+<h2 class="anchored" data-anchor-id="narrowing-it-down">Narrowing it down</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>accents <span class="ot">&lt;-</span> accents <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">accent_type =</span> <span class="fu">str_extract</span>(accent_type, <span class="st">"(</span><span class="sc">\\</span><span class="st">w+(?=</span><span class="sc">\\</span><span class="st">s+accent))"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(accent_type, Character, Season, Episode_Number)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(accents)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">accent_type</th>
+<th style="text-align: left;">Character</th>
+<th style="text-align: right;">Season</th>
+<th style="text-align: right;">Episode_Number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Indian</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Itialian</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">oriental</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">French</td>
+<td style="text-align: left;">Alan</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Italian</td>
+<td style="text-align: left;">Karen</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spanish</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Irish</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cockney</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Meredith</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mexican</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Russian</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">York</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">southern</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">southern</td>
+<td style="text-align: left;">Oscar</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">using</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Italian</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">feigning</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cockney</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eastwood</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">her</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mexican</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">same</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">with</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">with</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brooklyn</td>
+<td style="text-align: left;">Billy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Southern</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">southern</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brooklyn</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Deangelo</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southern</td>
+<td style="text-align: left;">“Jo”</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vietnamese</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ping</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Western</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">French</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jamaican</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cockney</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">American</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">American</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">cockney</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="which-distinct-kinds-of-accents" class="level2">
+<h2 class="anchored" data-anchor-id="which-distinct-kinds-of-accents">Which distinct kinds of accents?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>types <span class="ot">&lt;-</span> accents <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(accent_type)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(types)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">accent_type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Indian</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Itialian</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">oriental</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">French</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Italian</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">English</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Spanish</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Irish</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cockney</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">British</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mexican</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Russian</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">York</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">southern</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">using</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">feigning</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Eastwood</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">her</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">same</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">with</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brooklyn</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southern</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vietnamese</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Ping</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Western</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jamaican</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">American</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="more-cleaning" class="level2">
+<h2 class="anchored" data-anchor-id="more-cleaning">More cleaning…</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>accents <span class="ot">&lt;-</span> accents <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">accent_type =</span> <span class="fu">str_to_title</span>(accent_type),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">accent_type =</span> <span class="fu">replace_na</span>(accent_type, <span class="st">"Unspecified"</span>),</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">accent_type =</span> <span class="fu">as.factor</span>(accent_type),</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">accent_type =</span> <span class="fu">fct_recode</span>(accent_type, </span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>                <span class="st">"New York"</span> <span class="ot">=</span> <span class="st">"York"</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Clint Eastwood"</span> <span class="ot">=</span> <span class="st">"Eastwood"</span>,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Italian"</span> <span class="ot">=</span> <span class="st">"Itialian"</span>,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>                <span class="st">"Vietnamese"</span> <span class="ot">=</span> <span class="st">"Ping"</span>),</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">accent_type =</span> <span class="fu">fct_collapse</span>(accent_type, <span class="st">"Unspecified"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"In"</span>, <span class="st">"Using"</span>, <span class="st">"Feigning"</span>, <span class="st">"Her"</span>, <span class="st">"With"</span>, <span class="st">"Same"</span>))</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(accents)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">accent_type</th>
+<th style="text-align: left;">Character</th>
+<th style="text-align: right;">Season</th>
+<th style="text-align: right;">Episode_Number</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Indian</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Italian</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oriental</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">French</td>
+<td style="text-align: left;">Alan</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Italian</td>
+<td style="text-align: left;">Karen</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Kelly</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Kevin</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spanish</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Irish</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cockney</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Meredith</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mexican</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Russian</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">New York</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Southern</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southern</td>
+<td style="text-align: left;">Oscar</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Erin</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Pam</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Italian</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cockney</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Clint Eastwood</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mexican</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brooklyn</td>
+<td style="text-align: left;">Billy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Southern</td>
+<td style="text-align: left;">Jim</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southern</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Brooklyn</td>
+<td style="text-align: left;">Holly</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Deangelo</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southern</td>
+<td style="text-align: left;">“Jo”</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vietnamese</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vietnamese</td>
+<td style="text-align: left;">Michael</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Western</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">French</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Jamaican</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cockney</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">American</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">American</td>
+<td style="text-align: left;">Nellie</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">British</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">21</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">English</td>
+<td style="text-align: left;">Dwight</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cockney</td>
+<td style="text-align: left;">Andy</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="double-checking" class="level2">
+<h2 class="anchored" data-anchor-id="double-checking">Double checking</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>types <span class="ot">&lt;-</span> accents <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">distinct</span>(accent_type)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(types)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">accent_type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Australian</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Indian</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Italian</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oriental</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">French</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">English</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unspecified</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spanish</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Irish</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cockney</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">British</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mexican</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Russian</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">New York</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southern</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Clint Eastwood</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Brooklyn</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Vietnamese</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Western</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Jamaican</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">American</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="who-is-using-an-accent" class="level2 nostretch">
+<h2 class="nostretch anchored" data-anchor-id="who-is-using-an-accent">Who is using an accent?</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> accents, <span class="fu">aes</span>(<span class="at">x =</span> Character)) <span class="sc">+</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">fill =</span> accent_type)) <span class="sc">+</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Accent Usage in The Office (by character)"</span>,</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Number of lines"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">fill =</span> <span class="st">"Accent Type"</span>,</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Accent Type"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="final_presentation_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Who is “Jo”?</li>
+<li>Can’t distinguish between accent types!</li>
+</ul>
+</section>
+<section id="renaming-jo-and-creating-an-infrequent-accent-type-bucket" class="level2">
+<h2 class="anchored" data-anchor-id="renaming-jo-and-creating-an-infrequent-accent-type-bucket">Renaming “Jo” and creating an infrequent accent type bucket</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>accents <span class="ot">&lt;-</span> accents <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Character =</span> <span class="fu">as.factor</span>(Character),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">Character =</span> <span class="fu">fct_recode</span>(Character, <span class="st">"Michael"</span> <span class="ot">=</span> <span class="st">"“Jo”"</span>),</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">Character =</span> <span class="fu">fct_infreq</span>(Character)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">accent_type1 =</span> <span class="fu">fct_lump_min</span>(accent_type, <span class="dv">2</span>),</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">accent_type1 =</span> <span class="fu">fct_rev</span>(<span class="fu">fct_infreq</span>(accent_type1)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="assigning-more-distinguishable-colors" class="level2">
+<h2 class="anchored" data-anchor-id="assigning-more-distinguishable-colors">Assigning more distinguishable colors</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>accent_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"#7244bb"</span>, <span class="st">"#F3C300"</span>, <span class="st">"#be79cd"</span>, <span class="st">"#f0aa55"</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"#A1CAF1"</span>, <span class="st">"#BE0032"</span>, <span class="st">"#d3c59b"</span>, <span class="st">"#309e91"</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"#78ab64"</span>, <span class="st">"#E68FAC"</span>, <span class="st">"#0067A5"</span>, <span class="st">"#ff6e2f"</span>, <span class="st">"#2fa1ff"</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="final-product" class="level2 nostretch">
+<h2 class="nostretch anchored" data-anchor-id="final-product">Final product!</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> accents, <span class="fu">aes</span>(<span class="at">x =</span> Character)) <span class="sc">+</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_bar</span>(<span class="fu">aes</span>(<span class="at">fill =</span> accent_type1)) <span class="sc">+</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Accent Usage in The Office (by character)"</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">y =</span> <span class="st">"Number of lines"</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">fill =</span> <span class="st">"Accent Type"</span>,</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">color =</span> <span class="st">"Accent Type"</span>,</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">caption =</span> <span class="st">"* Other includes accents used in fewer than two lines (i.e. New York, Yankee, Western, Spanish, Russian, Oriental, Jamaican, Irish, Indian, and Clint Eastwood)"</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> accent_colors)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="final_presentation_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

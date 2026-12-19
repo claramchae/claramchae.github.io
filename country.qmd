@@ -1,17 +1,20 @@
 ---
 title: "States mentioned in Country Music Lyrics"
 subtitle: "Data analysis and visualizations of US states mentioned in 2013-2019 Country Top 30 song lyrics"
+date: 09-30-2026
+date-modified: last-modified
 ---
-**Data:** Country Music Lyrics, compiled by [Grady Smith](https://www.youtube.com/@GradySmith) for his 2020 video ["Every country song has these lyrics, right?"](https://www.youtube.com/watch?v=48ZxNFGJTo8). Accessed via TidyTuesday's [Country Music Lyrics (08/25/2026)](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-25/readme.md), curated by [Ntokebo Sosibo](https://github.com/afrikaniz3d-za). See also [Dana Gibbon's analysis](https://danagibbon.github.io/country-music-lyrics-grady/gibbon_report.html#summary_tables) of the same data.
+**Data:** Country Music Lyrics, compiled by [Grady Smith](https://www.youtube.com/@GradySmith) for his 2020 video ["Every country song has these lyrics, right?"](https://www.youtube.com/watch?v=48ZxNFGJTo8). Accessed via [TidyTuesday 08/25/2026)](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-25/readme.md), curated by [Ntokebo Sosibo](https://github.com/afrikaniz3d-za). See also [Dana Gibbon's analysis](https://danagibbon.github.io/country-music-lyrics-grady/gibbon_report.html#summary_tables) of the same data.
 
-### My analysis
-What are country artists singing about? Gibbon's analysis provides some great summaries for the number of songs with lyrics including common word categories like vehicles, clothes, drinks, body, and general (e.g. "yeah", "night", "wanna", etc.). This made me wonder about locations referenced by country songs. Specifically: **which states are most frequently mentioned in country song lyrics?**
+## Context
+Like many others, I enjoy a good country song now and then. I chose to explore this data to test some assumptions I hold regarding common country song topics. Gibbon's analysis provides a great start, as she analyzes the number of songs with lyrics including common word categories like vehicles, clothes, drinks, body, and general (e.g. "yeah", "night", "wanna", etc.). This made me wonder about locations referenced by country songs. Specifically: **which states are most frequently mentioned in country song lyrics?**
 
+## My analysis
 Fortunately, R has built-in data sets for state names and regions^[I used the state.name data set, which lists the state names in alphabetical order, and the state.regions data set, which lists the corresponding region for each of the states in the same order as state.names.]. The regions included are: Northeast^[Maine, Massachusetts, New Hampshire, Rhode Island, Vermont, New Jersey, New York, and Pennsylvania], North Central^[Illinois, Indiana, Michigan, Ohio, Wisconsin, Iowa, Kansas, Minnesota, Missouri, Nebraska, North Dakota, and South Dakota], South^[Delaware, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, West Virginia, Alabama, Kentucky, Mississippi, Tennessee, Arkansas, Louisiana, Oklahoma, and Texas], and West^[Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Wyoming, Alaska, California, Hawaii, Oregon, and Washington].
 
 I was inclined to assume that Southern states would be most frequently mentioned, so first decided to test this hypothesis. 
 
-#### **Step 1: exploring the data**
+### Step 1: exploring the data
 TidyTuesday^[[Country Music Lyrics, TidyTuesday](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-25/readme.md)] provides the following data dictionary:
 
 | Variable | Class | Description |
@@ -33,6 +36,7 @@ Next, we can take a look at the first few rows of data.
 #| code-summary: "Show the code"
 
 library(tidyverse)
+library(knitr)
 
 # Creating a data frame from the csv
 country_lyrics <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-08-25/country_lyrics.csv')
@@ -41,12 +45,12 @@ country_lyrics <- readr::read_csv('https://raw.githubusercontent.com/rfordatasci
 country_lyrics |>
   mutate(lyrics = str_trunc(lyrics, 50)) |>
   head() |>
-  knitr::kable()
+  kable()
 ```
 
 We will search the lyrics variable for state names to answer questions.
 
-#### **Step 2: explore state mentions for each region**
+### Step 2: find state mentions for each region
 ```{r}
 #| echo: true
 #| code-fold: true
@@ -66,7 +70,7 @@ by_region <- country_lyrics |>
     group_by(region) |>
     summarize(mentions = n())
 
-knitr::kable(by_region)
+kable(by_region)
 ```
 
 ```{r}
@@ -113,7 +117,7 @@ ggplot(data = by_region, aes(x = region, y = mentions)) +
 
 Consistent with my prediction, the plot clearly shows that Southern states were most frequently mentioned in 2013-2019 Country Top 30 songs. It is important to acknowledge, however, that the Southern region includes 16 states, while there are only 8 states in the North, 12 states in the North Central, and 13 states in the West. To further explore this, let's look into the most frequently mentioned states in general.
 
-#### **Step 3: explore state mentions in general**
+### Step 3: find state mentions in general
 I used a similar process to wrangle the data for state-specific mentions as I did in step 1.
 ```{r}
 #| echo: true
@@ -129,7 +133,7 @@ by_state <- country_lyrics |>
     summarize(mentions = n()) |>
     arrange(desc(mentions))
 
-knitr::kable(by_state)
+kable(by_state)
 ```
 
 ```{r}
@@ -153,7 +157,7 @@ Interesting! I did not expect California, Colorado, nor New York to be within th
 
 It also may be relevant that some humans are named after states. If so, I would most expect that some of the mentions of Georgia, Montana, or Virginia might be references to people.
 
-#### **Step 4: explore average mentions per state, by region**
+### Step 4: find average mentions per state, by region
 ```{r}
 #| echo: true
 #| code-fold: true
@@ -168,7 +172,7 @@ averages <- by_state |>
     left_join(count_states, by = "region") |>
     mutate(avg_mentions = tot_mentions/count_states)
 
-knitr::kable(averages)
+kable(averages)
 ```
 
 ```{r}

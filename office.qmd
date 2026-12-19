@@ -1,30 +1,38 @@
 ---
 title: "The Office Lines"
 subtitle: "Text analysis of The Office Lines"
+date: 10-14-2026
+date-modified: last-modified
 ---
-Data source: [The Office Lines on Kaggle](https://www.kaggle.com/datasets/fabriziocominetti/the-office-lines/data), curated by [Fabrizio Cominetti](https://www.kaggle.com/fabriziocominetti). 
+**Data:** [The Office Script lines](https://www.kaggle.com/datasets/lillitarhea/the-office-script-lines/data?select=The_Office_lines.csv) from The Office Scripts Dataset on data.world's Open Data Community,^[The Open Data Community [retired](https://data.world/community/goodbye/) on July 13, 2026] curated by [Lillita Rhea](https://www.kaggle.com/lillitarhea).
 
+## Context
+A picture speaks a thousand words, so here is a photo of the birthday card my best friend got me this past year:
+
+![](photos/office.png){fig-alt="A photo of a The Office-themed pop-up birthday card" fig-align="center" width=70%}
+
+That is to say, I am a fan of *The Office*, which is what compelled me to choose to look into this data set. When I originally worked on this project in October, I accessed the data through a Kaggle data set published by Fabrizio Cominetti.^[[The Office Lines](https://www.kaggle.com/datasets/fabriziocominetti/the-office-lines/data), curated by [Fabrizio Cominetti](https://www.kaggle.com/fabriziocominetti)] Upon revising in December, however, I found that page and Cominetti's Kaggle profile are no longer acessible. Fortunately, I found that Lillita Rhea has a published data set that contains even more information. Though I had Cominetti's data downloaded, I switched to Rhea's data source so that my work remains replicable.^[The only difference I noticed in the script lines was that Cominetti's included two lines using a Brooklyn accent, while Rhea's had only one.]
+
+## My analysis
+### Step 1: exploring and cleaning the data
+
+The following presentation offers a step-by-step walk through of my data exploration and cleaning process. (Click on the presentation and use keyboard arrows to navigate)
+
+<iframe class="slide-deck" src="presentation.html" title="Slide deck: [your title]" width="100%" height="500"></iframe>
+
+[View full screen](presentation.html)
+
+### Step 2: Visualizing the data 
+
+Picking up where I left off at the end of the presentation, here is the first plot I created:
 ```{r}
 library(tidyverse)
-```
-
-```{r}
-office <- read.csv("theofficelines.csv")
-```
-
-```{r}
-#| echo: true
-#| code-fold: true
-#| code-summary: "Show the code"
-
-library(tidyverse)
-
-office <- read.csv("theofficelines.csv")
+office <- read.csv("The_Office_lines.csv")
 
 accents <- office |>
-    filter(str_detect(Line, "accent.*\\]")) |>
+    filter(str_detect(line_text, "accent.*\\]")) |>
     mutate(
-        accent_type = str_extract(Line, "(\\w+(?=\\s+accent))"),
+        accent_type = str_extract(line_text, "(\\w+(?=\\s+accent))"),
         accent_type = str_to_title(accent_type),
         accent_type = replace_na(accent_type, "Unspecified"),
         accent_type = as.factor(accent_type),
@@ -33,31 +41,37 @@ accents <- office |>
             "Clint Eastwood" = "Eastwood",
             "Italian" = "Itialian",
             "Vietnamese" = "Ping"),
-        accent_type = fct_collapse(accent_type, "Unspecified" = c("In", "Using", "Feigning", "Her", "With", "Same"))
+        accent_type = fct_collapse(accent_type, "Unspecified" = c("In", "Using", "Feigning", "Her", "With", "Same"), "East Asian" = c("Ping", "Oriental", "Vietnamese"))
     ) |>
     mutate(accent_type1 = fct_lump_min(accent_type, 2),
         accent_type1 = fct_rev(fct_infreq(accent_type1))
     ) |>
-    mutate(Character = as.factor(Character),
-        Character = fct_recode(Character, "Michael" = "“Jo”"),
-        Character = fct_infreq(Character)
+    mutate(speaker = as.factor(speaker),
+        speaker = fct_recode(speaker, "Michael" = "“Jo”"),
+        speaker = fct_infreq(speaker)
     )
+```
 
-
+```{r}
+#| echo: true
+#| code-fold: true
+#| fig-alt: A horizontal stacked bar graph with number of lines on the x axis and character on the y axis. Michael is the character with the most accented lines, followed by Andy, then Dwight, then Holly. Bar colors correspond to 12 accent types, Mexican, French, American, East Asian, Italian, English, Southern, Cockney, Australian, British, "Other," and "Unspecified. Other includes accents used in fewer than two lines (i.e. New York, Yankee, Western, Spanish, Russian, Jamaican, Irish, Indian, and Clint Eastwood)" 
+#| code-summary: "Show the code"
 accent_colors <- c(
   "#7244bb", "#F3C300", "#be79cd", "#f0aa55",
-  "#A1CAF1", "#BE0032", "#d3c59b", "#309e91",
-  "#78ab64", "#E68FAC", "#0067A5", "#ff6e2f", "#2fa1ff"
+  "#A1CAF1", "#BE0032", "#309e91", "#78ab64", 
+  "#E68FAC", "#0067A5", "#ff6e2f", "#2fa1ff"
 )
 
-ggplot(data = accents, aes(x = Character)) +
+ggplot(data = accents, aes(x = speaker)) +
     geom_bar(aes(fill = accent_type1)) +
     coord_flip() +
     labs(title = "Accent Usage in The Office (by character)",
+        x = "Character",
         y = "Number of lines",
         fill = "Accent Type",
         color = "Accent Type",
-        caption = str_wrap("* Other includes accents used in fewer than two lines (i.e. New York, Yankee, Western, Spanish, Russian, Oriental, Jamaican, Irish, Indian, and Clint Eastwood)", width = 120)
+        caption = str_wrap("* Other includes accents used in fewer than two lines (i.e. New York, Yankee, Western, Spanish, Russian, Jamaican, Irish, Indian, and Clint Eastwood)", width = 120)
     ) +
     scale_fill_manual(values = accent_colors) +
     theme(plot.caption = element_text(hjust = 0),
@@ -66,11 +80,12 @@ ggplot(data = accents, aes(x = Character)) +
     plot.title.position = "plot")
 ```
 
-This above plot tells us that, to likely no one's surprise, Michael is the character with the most lines delivered in an accent. Also unsurprisingly, he is followed by Andy, Dwight, and Holly as other common employers of accents. Of the major characters in The Office, it is notable that Phyllis, Stanley, Toby, Ryan, Angela, and Creed are not present in this data, meaning they had no lines for which they were scripted to use an accent.  
+This above plot tells us that, to likely no *Office* fan's surprise, Michael is the character with the most lines delivered in an accent. Also unsurprisingly, he is followed by Andy, Dwight, and Holly as other common employers of accents. Of the major characters in The Office, it is notable that Phyllis, Stanley, Toby, Ryan, Angela, and Creed are not present in this data, meaning they had no lines for which they were scripted to use an accent. This data also does not include any unscripted accent use that actors might have improvised while filming. 
 
 ```{r}
 #| echo: true
 #| code-fold: true
+#| fig-alt: A horizontal stacked bar graph with number of lines on the x axis and accent type on the y axis. "Unspecified" is the most commonly used, followed by British, then "Australlian" and "Southern." Bar colors correspond to 11 characters, Michael, Andy, Dwight, Holly, Kevin, Erin, Jim, Kelly, Nellie, Pam, and "Other". "Other" includes characters who used accents in fewer than two lines (i.e. Oscar, Meredith, Karen, Billy, Deangelo, and Alan).
 #| code-summary: "Show the code"
 
 character_colors <- c(
@@ -80,11 +95,11 @@ character_colors <- c(
 )
 
 accents <- accents |>
-    mutate(character = fct_lump_min(Character, 2)) |>
+    mutate(speaker = fct_lump_min(speaker, 2)) |>
     mutate(accent_type = fct_infreq(accent_type))
 
 ggplot(data = accents, aes(x = accent_type)) +
-    geom_bar(aes(fill = character)) +
+    geom_bar(aes(fill = speaker)) +
     coord_flip() +
     labs(title = "Accent Usage in The Office (by accent type)",
         x = "Accent Type",
@@ -100,4 +115,6 @@ ggplot(data = accents, aes(x = accent_type)) +
     plot.title.position = "plot")
 ```
 
-This second plot shows that the most common specified accent type throughout The Office series is British, and it is most freqeuntly employed by Andy. The second most common type is Australian, which is used by Kevin, Dwight, Andy, and Michael. Andy is also the most frequent user of the third most common accent type, Cockney.
+This second plot shows that the most common specified accent type throughout The Office series is British, and it is most freqeuntly employed by Andy. The second most common type is Australian, which is used by Kevin, Dwight, Andy, and Michael. Andy is also the most frequent user of the third most common accent type, Cockney. 
+
+This entire data analysis overall reveals how frequently characters utilize accents, often of specific nationalities or ethnicities. This speaks to a common criticism of *The Office*: its reliance on offensive humor. One possible defense of the show is the argument that stereotype-based jokes are often used to exhibit Michael's ignorance as a character. Either way, it is safe to say many of *The Office*'s jokes, particularly in the early seasons would face much more backlash today than they did in the late 2000s.

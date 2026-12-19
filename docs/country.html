@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="dcterms.date" content="2026-09-30">
 
 <title>States mentioned in Country Music Lyrics – claramchae.github.io</title>
 <style>
@@ -185,7 +186,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-final-presentation">    
         <li>
-    <a class="dropdown-item" href="./presentation.html">
+    <a class="dropdown-item" href="./final_presentation.html">
  <span class="dropdown-text">Final Presentation</span></a>
   </li>  
     </ul>
@@ -206,7 +207,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#my-analysis" id="toc-my-analysis" class="nav-link active" data-scroll-target="#my-analysis">My analysis</a></li>
+  <li><a href="#context" id="toc-context" class="nav-link active" data-scroll-target="#context">Context</a></li>
+  <li><a href="#my-analysis" id="toc-my-analysis" class="nav-link" data-scroll-target="#my-analysis">My analysis</a>
+  <ul class="collapse">
+  <li><a href="#step-1-exploring-the-data" id="toc-step-1-exploring-the-data" class="nav-link" data-scroll-target="#step-1-exploring-the-data">Step 1: exploring the data</a></li>
+  <li><a href="#step-2-find-state-mentions-for-each-region" id="toc-step-2-find-state-mentions-for-each-region" class="nav-link" data-scroll-target="#step-2-find-state-mentions-for-each-region">Step 2: find state mentions for each region</a></li>
+  <li><a href="#step-3-find-state-mentions-in-general" id="toc-step-3-find-state-mentions-in-general" class="nav-link" data-scroll-target="#step-3-find-state-mentions-in-general">Step 3: find state mentions in general</a></li>
+  <li><a href="#step-4-find-average-mentions-per-state-by-region" id="toc-step-4-find-average-mentions-per-state-by-region" class="nav-link" data-scroll-target="#step-4-find-average-mentions-per-state-by-region">Step 4: find average mentions per state, by region</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -216,7 +224,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">States mentioned in Country Music Lyrics</h1>
-<p class="subtitle lead">Data visualizations of US states mentioned in 2013-2019 Country Top 30 song lyrics</p>
+<p class="subtitle lead">Data analysis and visualizations of US states mentioned in 2013-2019 Country Top 30 song lyrics</p>
 </div>
 
 
@@ -224,7 +232,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quarto-title-meta">
 
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 30, 2026</p>
+    </div>
+  </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 18, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -233,14 +253,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><strong>Data:</strong> Country Music Lyrics, compiled by <a href="https://www.youtube.com/@GradySmith">Grady Smith</a> for his 2020 video <a href="https://www.youtube.com/watch?v=48ZxNFGJTo8">“Every country song has these lyrics, right?”</a>. Accessed via TidyTuesday’s <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-25/readme.md">Country Music Lyrics (08/25/2026)</a>, curated by <a href="https://github.com/afrikaniz3d-za">Ntokebo Sosibo</a>. See also <a href="https://danagibbon.github.io/country-music-lyrics-grady/gibbon_report.html#summary_tables">Dana Gibbon’s analysis</a> of the same data.</p>
-<section id="my-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="my-analysis">My analysis</h3>
-<p>What are country artists singing about? Gibbon’s analysis provides some great summaries for the number of songs with lyrics including common word categories like vehicles, clothes, drinks, body, and general (e.g.&nbsp;“yeah”, “night”, “wanna”, etc.). This made me wonder about locations referenced by country songs. Specifically: <strong>which states are most frequently mentioned in country song lyrics?</strong></p>
+<p><strong>Data:</strong> Country Music Lyrics, compiled by <a href="https://www.youtube.com/@GradySmith">Grady Smith</a> for his 2020 video <a href="https://www.youtube.com/watch?v=48ZxNFGJTo8">“Every country song has these lyrics, right?”</a>. Accessed via <a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-25/readme.md">TidyTuesday 08/25/2026)</a>, curated by <a href="https://github.com/afrikaniz3d-za">Ntokebo Sosibo</a>. See also <a href="https://danagibbon.github.io/country-music-lyrics-grady/gibbon_report.html#summary_tables">Dana Gibbon’s analysis</a> of the same data.</p>
+<section id="context" class="level2">
+<h2 class="anchored" data-anchor-id="context">Context</h2>
+<p>Like many others, I enjoy a good country song now and then. I chose to explore this data to test some assumptions I hold regarding common country song topics. Gibbon’s analysis provides a great start, as she analyzes the number of songs with lyrics including common word categories like vehicles, clothes, drinks, body, and general (e.g.&nbsp;“yeah”, “night”, “wanna”, etc.). This made me wonder about locations referenced by country songs. Specifically: <strong>which states are most frequently mentioned in country song lyrics?</strong></p>
+</section>
+<section id="my-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="my-analysis">My analysis</h2>
 <p>Fortunately, R has built-in data sets for state names and regions<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. The regions included are: Northeast<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>, North Central<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>, South<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>, and West<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>.</p>
 <p>I was inclined to assume that Southern states would be most frequently mentioned, so first decided to test this hypothesis.</p>
-<section id="step-1-exploring-the-data" class="level4">
-<h4 class="anchored" data-anchor-id="step-1-exploring-the-data"><strong>Step 1: exploring the data</strong></h4>
+<section id="step-1-exploring-the-data" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-exploring-the-data">Step 1: exploring the data</h3>
 <p>TidyTuesday<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> provides the following data dictionary:</p>
 <table class="caption-top table">
 <colgroup>
@@ -308,15 +331,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a data frame from the csv</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>country_lyrics <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-08-25/country_lyrics.csv'</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Printing first 6 rows of data, cutting off lyrics after 50 characters</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>country_lyrics <span class="sc">|&gt;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lyrics =</span> <span class="fu">str_trunc</span>(lyrics, <span class="dv">50</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>() <span class="sc">|&gt;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a data frame from the csv</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>country_lyrics <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(<span class="st">'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-08-25/country_lyrics.csv'</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Printing first 6 rows of data, cutting off lyrics after 50 characters</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>country_lyrics <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">lyrics =</span> <span class="fu">str_trunc</span>(lyrics, <span class="dv">50</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>() <span class="sc">|&gt;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">kable</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -409,8 +433,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>We will search the lyrics variable for state names to answer questions.</p>
 </section>
-<section id="step-2-explore-state-mentions-for-each-region" class="level4">
-<h4 class="anchored" data-anchor-id="step-2-explore-state-mentions-for-each-region"><strong>Step 2: explore state mentions for each region</strong></h4>
+<section id="step-2-find-state-mentions-for-each-region" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-find-state-mentions-for-each-region">Step 2: find state mentions for each region</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -429,7 +453,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(region) <span class="sc">|&gt;</span></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">mentions =</span> <span class="fu">n</span>())</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(by_region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(by_region)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -508,8 +532,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Consistent with my prediction, the plot clearly shows that Southern states were most frequently mentioned in 2013-2019 Country Top 30 songs. It is important to acknowledge, however, that the Southern region includes 16 states, while there are only 8 states in the North, 12 states in the North Central, and 13 states in the West. To further explore this, let’s look into the most frequently mentioned states in general.</p>
 </section>
-<section id="step-3-explore-state-mentions-in-general" class="level4">
-<h4 class="anchored" data-anchor-id="step-3-explore-state-mentions-in-general"><strong>Step 3: explore state mentions in general</strong></h4>
+<section id="step-3-find-state-mentions-in-general" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-find-state-mentions-in-general">Step 3: find state mentions in general</h3>
 <p>I used a similar process to wrangle the data for state-specific mentions as I did in step 1.</p>
 <div class="cell">
 <details class="code-fold">
@@ -524,7 +548,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">mentions =</span> <span class="fu">n</span>()) <span class="sc">|&gt;</span></span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(<span class="fu">desc</span>(mentions))</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(by_state)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(by_state)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -640,8 +664,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Interesting! I did not expect California, Colorado, nor New York to be within the top 10. The plot also shows us that only 15 states were mentioned (at least by their full names) across all songs. Of these 15, 10 were Southern states, 3 were Western states, 1 is a Northeastern state, and 1 is a North Central state. I am curious as to why Tennessee is the most mentioned and wonder if there is any correlation to the home states of the artists on the Top 30. To further control for the number of states in each region when testing whether Southern states are mentioned more often than states in other regions, we can find the average frequency states in each region are mentioned.</p>
 <p>It also may be relevant that some humans are named after states. If so, I would most expect that some of the mentions of Georgia, Montana, or Virginia might be references to people.</p>
 </section>
-<section id="step-4-explore-average-mentions-per-state-by-region" class="level4">
-<h4 class="anchored" data-anchor-id="step-4-explore-average-mentions-per-state-by-region"><strong>Step 4: explore average mentions per state, by region</strong></h4>
+<section id="step-4-find-average-mentions-per-state-by-region" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-find-average-mentions-per-state-by-region">Step 4: find average mentions per state, by region</h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
@@ -655,7 +679,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">left_join</span>(count_states, <span class="at">by =</span> <span class="st">"region"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">avg_mentions =</span> tot_mentions<span class="sc">/</span>count_states)</span>
 <span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(averages)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(averages)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -734,7 +758,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li id="fn3"><p>Illinois, Indiana, Michigan, Ohio, Wisconsin, Iowa, Kansas, Minnesota, Missouri, Nebraska, North Dakota, and South Dakota<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p>Delaware, Florida, Georgia, Maryland, North Carolina, South Carolina, Virginia, West Virginia, Alabama, Kentucky, Mississippi, Tennessee, Arkansas, Louisiana, Oklahoma, and Texas<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn5"><p>Arizona, Colorado, Idaho, Montana, Nevada, New Mexico, Utah, Wyoming, Alaska, California, Hawaii, Oregon, and Washington<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-25/readme.md<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-08-25/readme.md">Country Music Lyrics, TidyTuesday</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -1,18 +1,20 @@
 ---
 title: Buzzwords in Amazon Annual Reports
 subtitle: Data analysis and visualizations of sustainability buzzwords used in Amazon's annual reports
+date: 09-30-2026
+date-modified: last-modified
 ---
-**Data:** TidyTuesday's [Text Data from Amazon's Annual Reports (03/25/2025)](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-25), curated by [Gregory Vander Vinne](https://github.com/GregoryVdvinne).
+**Data:** Text Data from Amazon's Annual Reports, from [Amazon Investor Relations](https://ir.aboutamazon.com/annual-reports-proxies-and-shareholder-letters/default.aspx). Accessed via [TidyTuesday (03/25/2025)](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-25), curated by [Gregory Vander Vinne](https://github.com/GregoryVdvinne).
 
-### Context
+## Context
 I decided to work on this data set due to my interest in firms' role in mitigating the climate crisis. In fact, I am currently working on a senior thesis investigating disclosure of environmental information and metrics, which most commonly happens through firms' annual or sustainability reports. 
 
 For this data, I wanted to look at the frequency at which Amazon used sustainability "buzzwords". 2005 to 2023, the available data observation period, should be an interesting time frame to look at, as corporate sustainability gained significant popularity amongst US firms throughout the mid 2010s. 
 
-I am curious whether there is a clear "before" and "after" for Amazon's reports. According to its sustainability page,^[[Amazon's sustainability reports](https://sustainability.aboutamazon.com/reports)] Amazon published its first sustainability report in September 2019 regarding its 2018 operations. During the same month, it launched The Climate Pledge, an initiative to reach net-zero carbon emissions by 2040 itself, and support signatories in doing the same. These actions could indicate an increased use of buzzwords after 2018/2019 as a reflection of Amazon's increase in public sustainability engagement. On the other hand, there is a possibility that buzzword use decreased in annual reports if Amazon used sustainability reports as an alternative platform to discuss these topics.
+According to its sustainability page,^[[Amazon's sustainability reports](https://sustainability.aboutamazon.com/reports)] Amazon published its first sustainability report in September 2019 regarding its 2018 operations. During the same month, it launched The Climate Pledge, an initiative to reach net-zero carbon emissions by 2040 itself, and support signatories in doing the same. These actions could indicate an increased use of buzzwords after 2018/2019 as a reflection of Amazon's increase in public sustainability engagement. On the other hand, there is a possibility that buzzword use decreased in annual reports if Amazon used sustainability reports as an alternative platform to discuss these topics. **Is there a clear point in time when Amazon started using more sustainability buzzwords? Does this correlate with their launch of public sustainability initiatives in 2019?**
 
-### My analysis
-#### **Step 1: exploring the data**
+## My analysis
+### Step 1: exploring the data
 TidyTuesday^[[Text Data from Amazon's Annual Reports, TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-03-25)] provides the following data dictionary:
 
 | variable | class | description |
@@ -27,19 +29,19 @@ We can then take a look at the first few rows of data to make sure they are what
 #| code-fold: true
 #| code-summary: "Show the code"
 library(tidyverse)
+library(knitr)
 
 # Creating a data frame from the csv
 report_words <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-25/report_words_clean.csv')
 
 # Printing first 6 rows of data
-knitr::kable(head(report_words))
+kable(head(report_words))
 ```
 
-
-#### **Step 2: choosing the buzzwords**
+### Step 2: choosing the buzzwords
 I started by brainstorming a few common sustainabilty-related words myself, then supplemented that list using common words I came across when browsing through Amazon's sustainability page.^[[Amazon's sustainability page](https://sustainability.aboutamazon.com/)] The list of words I searched for can be seen in the code for step 3. 
 
-#### **Step 3: searching for buzzwords**
+### Step 3: searching for buzzwords
 I used the following code to obtain use counts (across all years) for each of my buzzwords to see which would be relevant. 
 
 Note that incomplete words like *sustainab* mean that I am searching for any word beginning with *sustainab*, which would include *sustainable*, *sustainably*, and *sustainability*. I added string boundaries for all words, specifically because *nature* was including *signature* and *land* was including *island*, *England*, or *Ireland*. I specified the string ending for *green* to include *greener* and exclude *greenlit*. I also specified the string ending for *impact*, impact is more commonly used as a singular noun in corporate sustainability language rather than impacts, impactful, impacted, etc. 
@@ -74,10 +76,10 @@ buzzwords <- report_words |>
     pivot_longer(everything(), names_to = "word", values_to = "count") |>
     arrange(desc(count))
 
-knitr::kable(buzzwords)
+kable(buzzwords)
 ```
 
-#### **Step 4: buzzwords by year**
+### Step 4: buzzwords by year
 Going forward, I decided to exclude words with fewer than 10 mentions in the annual reports from 2005 to 2023, which were *water*, *emission*, *planet*, *green*, *recycl*, *greenhouse*, *forest*, and *GHG*. I also excluded *impact*, which was used 427 times, because its frequency was disproportionately higher than any other buzzword, leading me to suspect that a large portion of these mentions were outside of sustainability-related contexts. Within the data, we also cannot ensure that uses of the remaining buzzwords were sustainability-related. I expected this concern could be relevant for *energy*, *environment*, and *climate*.
 
 After finalizing my list of buzzwords, I broke down the number of uses for each year's report.
@@ -112,15 +114,24 @@ buzzwords_wide <- buzzwords_long |>
     select(word, `2005`:`2023`, total) |>
     arrange(desc(total))
 
-knitr::kable(buzzwords_wide)
+buzzwords_final <- buzzwords_wide |>
+    bind_rows(
+        (buzzwords_wide |>  
+            ungroup() |>
+            summarize(across(`2005`:total, sum))) |>
+            mutate(word = "total")
+    )
+
+kable(buzzwords_final)
 ```
 
-#### **Step 5: visualizing the data**
+### Step 5: visualizing the data
 The following graph shows the frequency of my 10 selected sustainability "buzzwords" in Amazon's annual reports from 2005 to 2023. I initially created a single chart with lines color-coded by word, but found that it was difficult to track the frequency of any given word in this format. I therefore ended up using facet_wrap() to create a separate plot for each word.
 
 ```{r}
 #| echo: true
 #| code-fold: true
+#| fig-alt: 10 plots showing the frequency of use of the 10 buzzwords in Amazon Annual Reports from 2005 to 2023. Carbon, climate, and earth peaked in 2019 or 2020, while the remaining 7 words don't show clear trends.
 #| code-summary: "Show the ggplot code"
 ggplot(data = buzzwords_long, aes(x = year, y = count)) +
     geom_line(color = "#942464") +
@@ -139,6 +150,7 @@ Apart from 'carbon' and 'climate', the individual words showed no clear trends. 
 ```{r}
 #| echo: true
 #| code-fold: true
+#| fig-alt: Graph where each bar represents the total number of sustainability buzzwords used in Amazon's Annual Report from 2005 to 2023. Use increases from around 2010 until 2020, then drops for 2021, 2022, and 2023.
 #| code-summary: "Show the ggplot code"
 buzzwords_long |>
     group_by(year) |>
@@ -158,9 +170,9 @@ In this plot, we also see a peak of overall use of sustainability buzzwords in 2
 
 However, there are serious limitations to this analysis, as the context in which these words are used has not been considered. This led me to spot check a few observations from my analysis by examining the orginal files for Amazon's Annual Reports.^[[Amazon's Annual Reports](https://ir.aboutamazon.com/annual-reports-proxies-and-shareholder-letters/default.aspx)]
 
-#### **Further exporation**
+### Further exporation
 I first looked into Amazon's 2008 Annual Report^[[Amazon's 2008 Annual Report](https://s2.q4cdn.com/299287126/files/doc_financials/annual/Amazon_Annual_Report_2008.pdf)] (published in 2009), which is the year the use of *climate* increased from 0 to 4.^[Manual exploration also allowed me to clarify that *2008* in the data refers to the annual report published in 2009 about the 2008 calendar year, rather than the annual report published in 2008 about the 2007 calendar year.] All four uses of *climate* were within the phrase "global economic climate." The same applies to the 2014 report.^[[Amazon's 2014 Annual Report](https://s2.q4cdn.com/299287126/files/doc_financials/annual/AMAZON-2014-Annual-Report.pdf)]
 
-I then looked at the 16 uses of *climate* in the 2020 Annual Report.^[Amazon's 2020 Annual Report](https://s2.q4cdn.com/299287126/files/doc_financials/2021/ar/Amazon-2020-Annual-Report.pdf)] When using the search function, I only found 12 uses of *climate* in the pdf, so I assume that Vander Vinne's text mining process was able to detect 4 additional uses that are not otherwise being read as text. Out of the 12 I did find, 11 are within a section titled *The Climate PLedge*, and 1 is part of a quote from Richard Dawkins' *The Blind Watchmaker*. All 12 uses are within Jeff Bezos' letter to shareowners that prefaces the report.
+I then looked at the 16 uses of *climate* in the 2020 Annual Report.^[[Amazon's 2020 Annual Report](https://s2.q4cdn.com/299287126/files/doc_financials/2021/ar/Amazon-2020-Annual-Report.pdf)] When using the search function, I only found 12 uses of *climate* in the pdf, so I assume that Vander Vinne's text mining process was able to detect 4 additional uses that are not otherwise being read as text. Out of the 12 I did find, 11 are within a section titled *The Climate PLedge*, and 1 is part of a quote from Richard Dawkins' *The Blind Watchmaker*. All 12 uses are within Jeff Bezos' letter to shareowners that prefaces the report.
 
 The vast difference in how *climate* is used in Amazon's Annual Report in 2008  versus 2020 highlights the limitations of drawing conclusions about a company's sustainability commitment based on their use of certain buzzwords without examining the context in which they are used. One potential way to more efficiently evaluate the context of word use could involve training an LLM to detect patterns and phrases that indicate a word is being used in a sustainability context. This kind of approach may yield more representative findings. 

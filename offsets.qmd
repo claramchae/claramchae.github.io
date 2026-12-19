@@ -1,0 +1,10 @@
+---
+title: Voluntary carbon offset purchases search tool
+---
+This tool uses data collected and released through UC Berkeley's Voluntary Registry Offsets Database (VROD) on purchases of voluntary carbon offsets. I first encountered this data while working as a market development intern for a carbon credit developer, Tradewater. The data I use in my shiny app is a version from the summer that I still have downloaded on my computer, and is updated through June 30, 2026. The data was cleaned and aggregated (utilizing Claude) across five downloaded files from VROD. We found that the cleaned data was still difficult to search through on Excel, as the over 300,000 lines of data made any filtering queries a slow process. We therefore developed and used search tools on Power BI as well as some created using Claude. We used these search tools to find records of past offset purchases by specific companies, or "beneficiaries" to better target outreach efforts. They were also helpful in looking at general purchasing trends over the years. 
+
+For this app, I wanted to see what the process of manually coding (again, with assistance from Claude) a tool like this would look like. The resulting app is far from pretty or perfect, but it would have done the job for what we were looking for during my internship. If I were to continue working on this, I would want to create a data visualization aspect of the app that allowed users to create highly customized visualizations of specific trends or sub-sectors.
+
+<iframe src="https://claramchae.shinyapps.io/shiny-app/" title="Voluntary carbon offset purchases search tool" width="100%" height="800" style="border: none;"></iframe>
+
+[Open the app full screen](https://claramchae.shinyapps.io/shiny-app/)

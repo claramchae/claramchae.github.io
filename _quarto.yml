@@ -20,8 +20,6 @@ website:
             text: The Office Lines
           - href: climatechange.qmd
             text: Climate Change
-          - href: roomdraw.qmd
-            text: Pomona College Room Draw
       - text: Data Ethics
         menu: 
           - href: ethics.qmd
@@ -29,11 +27,11 @@ website:
       - text: SQL Projects
         menu: 
           - href: openpolicing.qmd
-            text: Stanford Open Policing Project
-      - text: Final Presentation
-        menu: 
-          - href: final_presentation.qmd
-            text: Final Presentation
+            text: Stanford Open Policing Project Data
+      - text: Shiny Apps
+        menu:
+          - href: offsets.qmd
+            text: Voluntary Carbon Offsets Database Search Tool
 
 format:
   html:
